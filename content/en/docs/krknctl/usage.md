@@ -521,11 +521,14 @@ krknctl operator uninstall --kubeconfig ~/.kube/config --delete-namespace
 
 - #### `backup <namespace> [flags]`:
 
-Exports operator admin settings—including users, groups, categories, targets, target authentication, provider registrations, provider configuration, cloud credentials, workflow templates, completed scenario/graph run history, and generated reports—from the specified namespace into a timestamped `.tar.gz` archive. This backup contains sensitive information, so treat the archive securely.
+Exports operator admin settings—including users, groups, categories, targets, target authentication, provider registrations, provider configuration, cloud credentials, workflow templates, completed scenario/graph run history, and generated reports—from the specified namespace into a timestamped encrypted `.tar.gz.enc` archive. Encryption is required by default; a plaintext `.tar.gz` archive can be created only with `--allow-unencrypted`. This backup contains sensitive information, so treat the archive securely.
 
 Namespace and cluster-specific metadata are normalized so the archive can be restored to another namespace or cluster. Active runs and unrelated runtime state are excluded. Completed, failed, and partially failed scenario/graph run history is included. The JWT signing Secret is intentionally excluded.
 
 ```bash
+# Encrypted backups require a passphrase of at least 15 characters.
+export KRKNCTL_BACKUP_PASSPHRASE='your-15-character-or-longer-passphrase'
+
 # Back up from the default namespace
 krknctl operator backup krkn-operator-system
 
@@ -534,6 +537,12 @@ krknctl operator backup krkn-operator-system --output /tmp/backups
 
 # Back up a KinD-based installation
 krknctl operator backup krkn-operator-system --kind --cluster-name krkn-operator
+
+# Explicitly create a plaintext backup
+unset KRKNCTL_BACKUP_PASSPHRASE
+krknctl operator backup krkn-operator-system \
+  --output /tmp/backups \
+  --allow-unencrypted
 ```
 
 ##### Supported flags:
@@ -544,9 +553,10 @@ krknctl operator backup krkn-operator-system --kind --cluster-name krkn-operator
 | `--kubeconfig` | `~/.kube/config` | Path to kubeconfig |
 | `--kind` | `false` | Use the kubeconfig created for a KinD cluster (only used if kind cluster was created through the `krknctl operator install` command) |
 | `--cluster-name` | `krkn-operator` | KinD cluster name (only used with `--kind`) |
-| `--passphrase` | | Encrypt the archive with AES-256-GCM (or set `KRKNCTL_BACKUP_PASSPHRASE`) |
+| `--passphrase` | | Passphrase for the encrypted archive (or set `KRKNCTL_BACKUP_PASSPHRASE`) |
+| `--allow-unencrypted` | `false` | Explicitly allow creation of a plaintext archive |
 
-When `--passphrase` is provided, the archive is encrypted and saved as `.tar.gz.enc` instead of `.tar.gz`. Each archive uses a fresh random salt for PBKDF2 key derivation and a separate random nonce for AES-GCM encryption.
+Encryption is required by default. Use `--allow-unencrypted` to explicitly create a plaintext `.tar.gz` archive. Each encrypted archive uses a fresh random salt for PBKDF2 key derivation and a separate random nonce for AES-GCM encryption.
 
 <br/>
 
@@ -557,12 +567,16 @@ Restores supported operator resources from a `.tar.gz` or `.tar.gz.enc` archive 
 Source-cluster provider registrations are not copied to the destination. Standalone krknctl does not apply provider settings; it reports a warning instead. The krkn-operator integration migrates compatible provider settings when a matching destination provider is available.
 
 ```bash
-# Restore to a namespace
-krknctl operator restore krkn-backup-20261007-143022.tar.gz krkn-operator-system
+# Restore an encrypted archive to a namespace
+krknctl operator restore krkn-backup-20261007-143022.tar.gz.enc krkn-operator-system
 
 # Restore a KinD-based installation
-krknctl operator restore krkn-backup-20261007-143022.tar.gz krkn-operator-system \
+krknctl operator restore krkn-backup-20261007-143022.tar.gz.enc krkn-operator-system \
   --kind --cluster-name krkn-operator
+
+# Restore a plaintext archive only when explicitly allowed
+krknctl operator restore krkn-backup-20261007-143022.tar.gz krkn-operator-system \
+  --allow-unencrypted
 ```
 
 {{% alert title="Warning" %}}
@@ -576,9 +590,10 @@ Restoring updates or creates the resources contained in the archive. Verify the 
 | `--kubeconfig` | `~/.kube/config` | Path to kubeconfig |
 | `--kind` | `false` | Use the kubeconfig created for a KinD cluster |
 | `--cluster-name` | `krkn-operator` | KinD cluster name (only used with `--kind`) |
-| `--passphrase` | | Decrypt an encrypted archive (or set `KRKNCTL_BACKUP_PASSPHRASE`) |
+| `--passphrase` | | Passphrase for an encrypted archive (or set `KRKNCTL_BACKUP_PASSPHRASE`) |
+| `--allow-unencrypted` | `false` | Explicitly allow restoring a plaintext archive |
 
-If the archive is encrypted (`.tar.gz.enc`), you must provide the same passphrase used during backup. If you omit `--passphrase` on an encrypted archive, the restore will fail with a message indicating the archive appears to be encrypted.
+If the archive is encrypted (`.tar.gz.enc`), you must provide the same passphrase used during backup. Passphrases must be at least 15 characters. Plaintext archives (`.tar.gz`) are rejected unless `--allow-unencrypted` is supplied. Supplying a passphrase for a plaintext archive is also rejected.
 
 <br/>
 

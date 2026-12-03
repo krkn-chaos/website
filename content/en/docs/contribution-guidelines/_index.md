@@ -38,6 +38,7 @@ We are always looking for new scenarios to make krkn better and more usable for 
 
 If adding a new scenario or tweaking the main config, be sure to add in updates into the CI to be sure the CI is up to date.
 Please read [this file](../developers-guide/) for more information on updates.
+For details on how to write and contribute scenario tests to the krkn CI, see the [test contributing guide](https://github.com/krkn-chaos/krkn/blob/main/CI/tests_v2/CONTRIBUTING_TESTS.md).
 
 #### Scenario Plugin Development
 
@@ -71,7 +72,8 @@ Here's a quick checklist for a good PR, more details below:
 Refer to the docs below to be able to test your own images with any changes and be able to contribute them to the repository
 - [Getting Started](/docs/getting-started/getting-started-krkn.md)
 - [Contribute - Git Pointers](/docs/contribution-guidelines/git-pointers.md)
-- [Testing Your Krkn Changes](/docs/developers-guide/testing-changes.md)
+- [Testing Your Krkn-hub Changes](/docs/developers-guide/testing-changes.md)
+- [Contributing Scenario Tests](https://github.com/krkn-chaos/krkn/blob/main/CI/tests_v2/CONTRIBUTING_TESTS.md) — how to write and contribute chaos scenario tests to the krkn CI
 
 ## Questions?
 

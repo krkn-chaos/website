@@ -73,8 +73,25 @@ markup:
 # Everything below this are Site Params
 
 # Comment out if you don't want the "print entire section" link enabled.
+# "markdown" emits a markdown copy of every page (page.md URLs) and "llms"
+# generates /llms.txt — both for AI agents. See https://llmstxt.org and
+# https://agentdocsspec.com/spec/web/
+outputFormats:
+  llms:
+    baseName: llms
+    mediaType: text/plain
+    isPlainText: true
+    notAlternative: true
+  markdown:
+    baseName: index
+    mediaType: text/markdown
+    isPlainText: true
+    notAlternative: true
+
 outputs:
-  section: [HTML, print, RSS]
+  home: [HTML, RSS, llms, markdown]
+  page: [HTML, markdown]
+  section: [HTML, print, RSS, markdown]
 
 params:
   taxonomy:

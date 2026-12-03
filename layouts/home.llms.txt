@@ -1,0 +1,42 @@
+{{- /*
+  llms.txt — agent-facing index of all documentation pages (https://llmstxt.org).
+  Rendered at the site root by the "llms" output format (see hugo.yaml).
+  Every page also has a markdown version: append .md to any URL path.
+*/ -}}
+{{- $docs := site.GetPage "/docs" -}}
+{{- $blog := site.GetPage "/blog" -}}
+{{- $community := site.GetPage "/community" -}}
+# Krkn — Chaos Engineering for Kubernetes
+
+> Krkn is an open-source chaos engineering toolkit for Kubernetes and OpenShift. It injects real failures — pod and container disruptions, node and cluster failures, network faults, application and storage chaos, and time skew — to verify that systems stay resilient under adverse conditions.
+> This file indexes every documentation page on krkn-chaos.dev. Markdown versions of all pages are available by appending `.md` to any URL path.
+
+## Site
+
+{{- with $blog }}
+{{- with .OutputFormats.Get "markdown" }}
+- [Blog]({{ .Permalink }}): Curated articles, talks, videos and guides about Krkn.
+{{- end }}
+{{- end }}
+{{- with $community }}
+{{- with .OutputFormats.Get "markdown" }}
+- [Community]({{ .Permalink }}): Get involved — Slack, GitHub, mentorship and community programs.
+{{- end }}
+{{- end }}
+
+## Documentation
+
+{{- with $docs }}
+{{- with .OutputFormats.Get "markdown" }}
+- [Documentation overview]({{ .Permalink }}): Start here — quick start, installation and the full documentation map.
+{{- end }}
+{{- range .RegularPages.ByWeight }}
+{{- $page := . }}
+{{- with .OutputFormats.Get "markdown" }}
+- [{{ $page.Title }}]({{ .Permalink }}){{ with or $page.Params.description ($page.Summary | plainify | chomp | truncate 120) }}: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- range $docs.Sections.ByWeight }}
+{{ partial "llms-section.txt" (dict "s" . "p" "##") }}
+{{- end }}

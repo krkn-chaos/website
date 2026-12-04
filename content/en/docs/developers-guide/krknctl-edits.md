@@ -120,6 +120,101 @@ Keep defaults in the input metadata and runtime defaults consistent. Client
 validation improves feedback, but direct `podman run -e ...` bypasses it. Validate
 all values again before performing scenario actions.
 
+### Cluster object suggestions
+
+For a non-secret `string` field, the optional cluster object properties tell
+compatible Krkn Operator and console versions which values to suggest from the
+selected target clusters. Suggestions do not change the value sent to the
+scenario; users can still enter a value manually. Krknctl stores these
+properties as strings without validating the marker names. The values below
+are recognized by the console.
+
+| Property | Purpose |
+| --- | --- |
+| `cluster_object` | Selects the cluster object or selector to suggest. See the recognized values below. |
+| `cluster_object_format` | Controls how selected suggestions are written into the string field. Defaults to `single`. |
+| `cluster_object_namespace_variable` | Names the input `variable` holding the namespace or namespace pattern for namespaced lookups, such as `NAMESPACE`. |
+| `cluster_object_kind_variable` | Names the input `variable` holding the resource kind for `object_name` or `object_label_selector`, such as `OBJECT_TYPE`. |
+| `cluster_object_parent_variable` | Names the input `variable` holding selected pod names for `pod_container_name`, such as `POD_NAME`. Container suggestions are limited to those pods. |
+
+The console recognizes these `cluster_object` values:
+
+- `<resource>_name` and `<resource>_label_selector`, where `<resource>` is
+  `namespace`, `node`, `pod`, `service`, `pvc`, `vmi`, or `service_account`.
+  For example, `pod_name` suggests pod names and `node_label_selector`
+  suggests node labels.
+- Either form may have an `_exclude` suffix, such as
+  `pod_label_selector_exclude` or `node_label_selector_exclude`. They suggest
+  values from the same resource. For pod label fields, the console also filters
+  out a label already selected in the opposite include or exclude field.
+- `object_name` and `object_label_selector` use the kind named by
+  `cluster_object_kind_variable`. That field's value must be one of the resource
+  names above; an unsupported kind has no suggestions.
+- `pod_container_name` suggests container names from the pods named by
+  `cluster_object_parent_variable`.
+- `service_pod_selector` suggests labels from Service pod selectors.
+
+Supported `cluster_object_format` values are:
+
+| Value | Result after choosing suggestions |
+| --- | --- |
+| `single` (default) | One value, such as `pod-a`. |
+| `comma` | Comma-separated values, such as `pod-a,pod-b`. |
+| `list` | A JSON string array, such as `["pod-a","pod-b"]`. |
+| `bracket_list` | A bracketed list without JSON quotes, such as `[pod-a,pod-b]`. |
+
+The dependency properties use another field's `variable` identifier, not its
+display `name`. For example, the pod and container fields can depend on a
+namespace field and on each other:
+
+```json
+[
+  {
+    "name": "namespace",
+    "short_description": "Namespace",
+    "variable": "NAMESPACE",
+    "type": "string",
+    "cluster_object": "namespace_name"
+  },
+  {
+    "name": "pod",
+    "short_description": "Pod",
+    "variable": "POD_NAME",
+    "type": "string",
+    "cluster_object": "pod_name",
+    "cluster_object_namespace_variable": "NAMESPACE"
+  },
+  {
+    "name": "container",
+    "short_description": "Container",
+    "variable": "CONTAINER_NAME",
+    "type": "string",
+    "cluster_object": "pod_container_name",
+    "cluster_object_namespace_variable": "NAMESPACE",
+    "cluster_object_parent_variable": "POD_NAME"
+  }
+]
+```
+
+With the `NAMESPACE` field above, a field that targets either pods or nodes can
+use a separate `OBJECT_TYPE` field whose value is `pod` or `node`:
+
+```json
+{
+  "name": "object-names",
+  "short_description": "Object names",
+  "variable": "OBJECT_NAME",
+  "type": "string",
+  "cluster_object": "object_name",
+  "cluster_object_kind_variable": "OBJECT_TYPE",
+  "cluster_object_namespace_variable": "NAMESPACE",
+  "cluster_object_format": "bracket_list"
+}
+```
+
+These properties guide suggestions; keep the field's `validator` and the
+scenario's runtime validation aligned with the values it accepts.
+
 ## Runtime compatibility
 
 For Krkn Operator `1.1.2`, provide `/bin/bash` and an executable

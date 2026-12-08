@@ -112,6 +112,77 @@ health_checks:
         ],
 ```
 
+### Multiple Health Check URLs with krkn-hub
+
+In Krkn-Hub, `HEALTH_CHECK_URL` accepts either one URL or a comma-separated list of URLs. Before
+the scenario starts, Krkn-Hub splits the value and writes one entry under `health_checks.config`
+for each URL, so a single run can monitor several applications without editing `config.yaml` by
+hand.
+
+```bash
+export HEALTH_CHECK_URL="http://app-a/health,http://app-b/ready"
+```
+
+Each URL becomes its own entry, and every entry receives the same values from the other health
+check variables:
+
+```yaml
+health_checks:
+  config:
+    - url: "http://app-a/health"
+      bearer_token: "token123"
+      auth: ""
+      exit_on_failure: True
+      verify_url: False
+    - url: "http://app-b/ready"
+      bearer_token: "token123"
+      auth: ""
+      exit_on_failure: True
+      verify_url: False
+```
+
+The shared settings are:
+
+| Variable | Purpose |
+|----------|---------|
+| `HEALTH_CHECK_BEARER_TOKEN` | Bearer token sent with every health check request. |
+| `HEALTH_CHECK_AUTH` | Username and password tuple for basic authentication. |
+| `HEALTH_CHECK_EXIT_ON_FAILURE` | Exit the run when a health check fails. |
+| `HEALTH_CHECK_VERIFY` | SSL verification of the URL, rendered as `verify_url`. |
+
+To produce the configuration shown above:
+
+```bash
+export HEALTH_CHECK_URL="http://app-a/health,http://app-b/ready"
+export HEALTH_CHECK_BEARER_TOKEN="token123"
+export HEALTH_CHECK_AUTH=""
+export HEALTH_CHECK_EXIT_ON_FAILURE=True
+export HEALTH_CHECK_VERIFY=False
+```
+
+This only changes how Krkn-Hub builds the `config` list. The health check engine behaves exactly as
+it does for a hand-written YAML list.
+
+Spaces around each URL are trimmed and empty items are ignored, so extra commas are harmless:
+
+```bash
+export HEALTH_CHECK_URL="http://app-a/health, http://app-b/ready,,"
+```
+
+The example above produces the same two entries, with `http://app-a/health` and
+`http://app-b/ready` stripped of surrounding whitespace.
+
+Supplying a single URL works exactly as it did before, and leaving `HEALTH_CHECK_URL` unset or
+empty renders the same single empty entry as previous versions.
+
+Commas are the delimiter, so a URL that contains a literal comma cannot be expressed through
+`HEALTH_CHECK_URL`. For such an endpoint, write the `health_checks.config` list directly in the
+Krkn config file instead.
+
+**Note:** the comma-separated format applies only to the `HEALTH_CHECK_URL` environment variable
+used by Krkn-Hub. A `url` field inside a YAML `health_checks.config` list still accepts one URL per
+entry.
+
 ### See Also
 
 - [Kube Virt Checks](health-checks/virt-checks.md) — monitor KubeVirt VMI SSH connectivity during chaos

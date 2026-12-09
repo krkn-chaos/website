@@ -229,7 +229,7 @@ scenario_tags: [network, pod]
 ---
 ```
 
-**`scenario_tags`** lists the tags used to filter scenarios on the landing page. Every scenario needs at least one. Use only tags defined in `data/scenario_tags.yaml` (an unknown tag fails the build). If none fit, add the new tag to that file first. Do not use the site-wide `tags` taxonomy for this.
+**`scenario_tags`** lists the tags used to filter scenarios on the landing page. A scenario with a card on the landing page must have at least one, or the build fails. Use only tags defined in `data/scenario_tags.yaml`. An unknown tag fails the build on any page, with or without a card. If none fit, add the new tag to that file first. Do not use the site-wide `tags` taxonomy for this.
 
 **`_index.md` must declare its krkn-hub scenario.** Place the marker under the front matter,
 wrapping the page's descriptive content:

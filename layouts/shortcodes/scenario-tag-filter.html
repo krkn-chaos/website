@@ -1,7 +1,29 @@
 {{- /*
   Renders one filter button per tag in data/scenario_tags.yaml.
   Used inside the filter bar on the scenarios landing page.
+
+  It also checks, once per build:
+  - every tag id is a lowercase slug (the filter script splits on spaces
+    and commas and lowercases URL values, so anything else can't match);
+  - every page with scenario_tags uses only known tags, including pages
+    that have no card on the landing page.
 */ -}}
+{{- $ids := slice -}}
+{{- range site.Data.scenario_tags -}}
+  {{- $id := printf "%v" .id -}}
+  {{- if not (findRE `^[a-z][a-z0-9-]*$` $id) -}}
+    {{- errorf "scenario-tag-filter: tag id %q in data/scenario_tags.yaml must be lowercase letters, digits and hyphens. Put spaces and capitals in its label." $id -}}
+  {{- end -}}
+  {{- $ids = $ids | append $id -}}
+{{- end -}}
+{{- range where site.Pages "Params.scenario_tags" "!=" nil -}}
+  {{- $page := . -}}
+  {{- range .Params.scenario_tags -}}
+    {{- if not (in $ids .) -}}
+      {{- errorf "scenario-tag-filter: unknown tag %q in %s. Add it to data/scenario_tags.yaml or fix the typo." . $page.File.Path -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- range site.Data.scenario_tags -}}
 <button class="scenario-filter__btn scenario-filter__btn--tag" data-tag="{{ .id }}" type="button" aria-pressed="false">{{ .label }}</button>
 {{- end -}}

@@ -86,9 +86,6 @@
         btn.classList.toggle('scenario-filter__match-btn--active', isActive);
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
-      if (searchInput && searchInput.value !== state.query) {
-        searchInput.value = state.query;
-      }
     }
 
     function highlightCardTags(card) {
@@ -144,10 +141,22 @@
         state.match = 'all';
       }
 
-      state.query = normalize(params.get('q')).trim();
+      var q = params.get('q') || '';
+      state.query = normalize(q).trim();
+      if (searchInput) searchInput.value = q;
+    }
+
+    // Search updates the URL only after typing pauses, to stay under the
+    // browser's replaceState rate limit (Safari throws past 100 calls / 30s).
+    var urlTimer = null;
+
+    function scheduleUrlWrite() {
+      clearTimeout(urlTimer);
+      urlTimer = setTimeout(writeUrl, 300);
     }
 
     function writeUrl() {
+      clearTimeout(urlTimer);
       if (!window.history || !window.history.replaceState) return;
       var params = new URLSearchParams(window.location.search);
       params.delete('category');
@@ -163,7 +172,12 @@
       // URLSearchParams encodes "," as %2C; keep tag lists readable.
       var query = params.toString().replace(/%2C/gi, ',');
       var url = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
-      window.history.replaceState(window.history.state, '', url);
+      if (url === window.location.pathname + window.location.search + window.location.hash) return;
+      try {
+        window.history.replaceState(window.history.state, '', url);
+      } catch (e) {
+        // Rate limited: the filters still work, only the URL lags behind.
+      }
     }
 
     function update() {
@@ -203,7 +217,7 @@
       searchInput.addEventListener('input', function () {
         state.query = normalize(searchInput.value).trim();
         applyFilters();
-        writeUrl();
+        scheduleUrlWrite();
       });
     }
 
@@ -213,6 +227,7 @@
         state.tags = [];
         state.match = 'any';
         state.query = '';
+        if (searchInput) searchInput.value = '';
         update();
       });
     }

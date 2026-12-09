@@ -1,0 +1,27 @@
+{{- /*
+  Renders tag badges for a scenario card on the scenarios landing page.
+  Tags come from the `scenario_tags` front matter of the scenario page, so
+  they are defined in one place only.
+
+  Usage (inside a .scenario-card): {{< scenario-tags "pvc-scenario" >}}
+  The argument is the scenario path relative to the current section.
+*/ -}}
+{{- $path := .Get 0 -}}
+{{- $target := .Page.GetPage $path -}}
+{{- if not $target -}}
+  {{- errorf "scenario-tags: scenario page %q not found. %s" $path .Position -}}
+{{- end -}}
+{{- $tags := $target.Params.scenario_tags | default slice -}}
+{{- if not $tags -}}
+  {{- errorf "scenario-tags: %q has no scenario_tags in its front matter. %s" $path .Position -}}
+{{- end -}}
+<div class="scenario-tags" data-tags="{{ delimit $tags " " }}">
+{{- range $tags -}}
+  {{- $id := . -}}
+  {{- $def := index (where site.Data.scenario_tags "id" $id) 0 -}}
+  {{- if not $def -}}
+    {{- errorf "scenario-tags: unknown tag %q on %q. Add it to data/scenario_tags.yaml or fix the typo. %s" $id $path $.Position -}}
+  {{- end -}}
+<span class="scenario-tag" data-tag="{{ $id }}">{{ $def.label }}</span>
+{{- end -}}
+</div>

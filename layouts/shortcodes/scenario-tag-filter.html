@@ -1,0 +1,7 @@
+{{- /*
+  Renders one filter button per tag in data/scenario_tags.yaml.
+  Used inside the filter bar on the scenarios landing page.
+*/ -}}
+{{- range site.Data.scenario_tags -}}
+<button class="scenario-filter__btn scenario-filter__btn--tag" data-tag="{{ .id }}" type="button" aria-pressed="false">{{ .label }}</button>
+{{- end -}}

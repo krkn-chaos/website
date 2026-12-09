@@ -3,6 +3,7 @@ title: Storage I/O Throttle
 description: Limits read/write IOPS and bandwidth on PVC-backed volumes using Linux cgroup I/O controls
 date: 2017-01-04
 weight: 3
+scenario_tags: [storage, pod]
 aliases:
   - /docs/scenarios/storage-throttle-scenario/
 ---

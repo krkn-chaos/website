@@ -3,6 +3,7 @@ title: Zone Outage Scenarios
 description:
 date: 2017-01-04
 weight: 3
+scenario_tags: [node, network, cloud]
 aliases:
   - /docs/scenarios/zone-outage-scenarios/
 ---

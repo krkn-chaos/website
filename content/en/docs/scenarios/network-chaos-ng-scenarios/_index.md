@@ -4,6 +4,7 @@ title: Network Chaos NG Scenarios
 description: 
 date: 2017-01-04
 weight: 3
+scenario_tags: [network, node, pod]
 ---
 
 This scenario introduce a new infrastructure to refactor and port the current implementation of the network chaos plugins

@@ -225,8 +225,11 @@ title: <Scenario Display Name>
 description:
 date: 2017-01-04
 weight: 3
+scenario_tags: [network, pod]
 ---
 ```
+
+**`scenario_tags`** lists the tags used to filter scenarios on the landing page. Every scenario needs at least one. Use only tags defined in `data/scenario_tags.yaml` (an unknown tag fails the build). If none fit, add the new tag to that file first. Do not use the site-wide `tags` taxonomy for this.
 
 **`_index.md` must declare its krkn-hub scenario.** Place the marker under the front matter,
 wrapping the page's descriptive content:
@@ -283,8 +286,11 @@ Add a `scenario-card` div inside the appropriate category `scenario-grid`:
 <h3><a href="<scenario-slug>/">Scenario Display Name</a></h3>
 <span class="scenario-badge">scenario_type_identifier</span>
 <p class="scenario-description">Brief one-line description of what this scenario does</p>
+{{< scenario-tags "<scenario-slug>" >}}
 </div>
 ```
+
+The `scenario-tags` shortcode renders the tag badges from the scenario's `scenario_tags` front matter and is what the tag filter reads, so every card needs it. Put it after the description and before the cloud badges.
 
 If the scenario supports specific cloud providers, add cloud badges:
 
@@ -347,10 +353,11 @@ Shareable tab URLs follow this format:
 ### Quick Checklist
 
 - [ ] Created `content/en/docs/scenarios/<slug>/_index.md` with front matter and tabpane
+- [ ] Added `scenario_tags` to the front matter, using tags from `data/scenario_tags.yaml`
 - [ ] Created `_tab-krkn.md`, `_tab-krkn-hub.md`, `_tab-krknctl.md` (no front matter)
 - [ ] Added `<krkn-hub-scenario id="<slug>">` to `_index.md`, or an opt-out comment saying why the page has none
 - [ ] Ran `python scripts/check-scenario-markers.py` and it passed
-- [ ] Added scenario card to `content/en/docs/scenarios/_index.md` in the right category
+- [ ] Added scenario card to `content/en/docs/scenarios/_index.md` in the right category, with the `scenario-tags` shortcode
 - [ ] Added scenario link to `layouts/index.html` in the right homepage category
 - [ ] Updated scenario counts in homepage and docs landing if threshold crossed
 - [ ] Verified the page renders correctly in both dark and light themes

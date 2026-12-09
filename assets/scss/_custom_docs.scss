@@ -1921,6 +1921,67 @@ table tbody tr:hover {
   font-size: 0.9rem;
 }
 
+.scenario-filter__match {
+  display: inline-flex;
+  margin-left: auto;
+  border: 1px solid var(--krkn-border-subtle);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.scenario-filter__match-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--krkn-text-muted);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.scenario-filter__match-btn + .scenario-filter__match-btn {
+  border-left: 1px solid var(--krkn-border-subtle);
+}
+
+.scenario-filter__match-btn:hover {
+  background: var(--krkn-nav-hover-bg);
+  color: var(--krkn-text);
+}
+
+.scenario-filter__match-btn--active {
+  background: var(--krkn-secondary-alpha);
+  color: var(--krkn-text);
+}
+
+// Tag badges on scenario cards (rendered by the scenario-tags shortcode)
+.scenario-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 1.5rem 0.625rem;
+}
+
+.scenario-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--krkn-elevated);
+  color: var(--krkn-text-muted);
+  border: 1px solid var(--krkn-border-subtle);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.scenario-tag--selected {
+  background: var(--krkn-secondary-alpha);
+  border-color: var(--krkn-secondary);
+  color: var(--krkn-text);
+}
+
 .scenario-card--hidden,
 .scenario-category--hidden {
   display: none !important;
@@ -1929,6 +1990,10 @@ table tbody tr:hover {
 @media (max-width: 640px) {
   .scenario-filter__label {
     min-width: auto;
+  }
+
+  .scenario-filter__match {
+    margin-left: 0;
   }
 
   .scenario-filter {

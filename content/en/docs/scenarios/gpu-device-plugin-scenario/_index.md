@@ -3,6 +3,7 @@ title: GPU Device Plugin
 description: Disrupt NVIDIA device plugin pods on GPU nodes and verify they recover
 date: 2017-01-04
 weight: 3
+scenario_tags: [gpu, node, pod]
 ---
 
 <!-- krkn-hub-scenario: none. This page runs the pod-scenarios image with parameters

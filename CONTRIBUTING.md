@@ -179,3 +179,34 @@ Standard library only, no dependencies. It enforces three rules:
 A page counts as a scenario page when its directory holds `_tab-*.md` files, so section
 landing pages are skipped. The same check runs in CI on any pull request touching
 `content/en/docs/scenarios/`.
+
+## Scenario Tags
+
+Scenarios on the [scenarios page](https://krkn-chaos.dev/docs/scenarios/) can be filtered by
+tag. Each scenario lists its tags in the `scenario_tags` field of its `_index.md` front matter:
+
+```yaml
+---
+title: PVC Scenario
+weight: 3
+scenario_tags: [storage, pod]
+---
+```
+
+Pick from the tags in `data/scenario_tags.yaml`. If none of them fit, add a new one to that
+file in the same PR. A tag that isn't in the file fails the build, so typos get caught.
+
+Then add the `scenario-tags` shortcode to the scenario's card in
+`content/en/docs/scenarios/_index.md`, after the description:
+
+```html
+<div class="scenario-card">
+<h3><a href="pvc-scenario/">PVC Disk Fill</a></h3>
+<span class="scenario-badge">pvc_scenarios</span>
+<p class="scenario-description">Fills up PersistentVolumeClaims to test disk space exhaustion handling</p>
+{{< scenario-tags "pvc-scenario" >}}
+...
+</div>
+```
+
+The shortcode reads the tags from the scenario's front matter, so you only write them once.

@@ -3,6 +3,7 @@ title: EFS Disruption Scenarios
 description:
 date: 2017-01-04
 weight: 3
+scenario_tags: [network, storage, cloud]
 ---
 
 <!-- krkn-hub-scenario: none. This page runs the node-network-filter image with

@@ -69,6 +69,7 @@ Here's a quick checklist for a good PR, more details below:
 
 ## Helpful Documents
 Refer to the docs below to be able to test your own images with any changes and be able to contribute them to the repository
+- [Krkn Project Governance](https://github.com/krkn-chaos/community/blob/main/GOVERNANCE.md) for the contributor ladder, Maintainer Council responsibilities, and project decision-making
 - [Getting Started](/docs/getting-started/getting-started-krkn.md)
 - [Contribute - Git Pointers](/docs/contribution-guidelines/git-pointers.md)
 - [Testing Your Krkn Changes](/docs/developers-guide/testing-changes.md)

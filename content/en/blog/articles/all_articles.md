@@ -5,6 +5,8 @@ description: >
 
 ### Presentations and Blogs
 
+- Building the Krkn AI Visualization Dashboard: My LFX Mentorship Journey: https://medium.com/@debangi.ghosh.mat22/building-the-krkn-ai-visualization-dashboard-my-lfx-mentorship-journey-16cd87c902c6
+
 - Building Kubernetes resilience with Krkn: A 4-phase chaos engineering blueprint: https://developers.redhat.com/articles/2026/10/22/kubernetes-resilience-with-krkn-4-phase-chaos-engineering-blueprint#phase_2__execute_and_harden
 - Chaos engineering in practice: Lessons from enterprise customers: https://www.redhat.com/en/blog/chaos-engineering-practice-lessons-enterprise-customers
 - Beyond pass or fail: The new era of chaos engineering: https://developers.redhat.com/articles/2026/09/30/beyond-pass-or-fail-the-new-era-of-chaos-engineering#bridging_the_infra_gap__kubevirt_virtual_machine_checks

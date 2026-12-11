@@ -12,6 +12,7 @@ Krkn provides comprehensive health check capabilities to monitor your applicatio
 - **[Prometheus Alert Health Checks](prometheus-alerts.md)** - Evaluate PromQL alerts at health-check phases
 - **[KubeVirt Health Checks](virt-checks.md)** - Monitor VMI SSH connectivity
 - **[Object State Health Checks](object-state.md)** - Monitor Kubernetes resource conditions
+- **[GPU Health Checks](gpu.md)** - Monitor physical GPU availability
 
 ## Advanced Features
 

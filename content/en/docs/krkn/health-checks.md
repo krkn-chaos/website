@@ -14,9 +14,10 @@ Krkn supports multiple health check types through a plugin-based architecture:
 - **Prometheus checks** — evaluates PromQL expressions from an alert profile before, during, and after chaos (see [Prometheus Alert Health Checks](health-checks/prometheus-alerts.md))
 - **`virt_health_check`** — monitors KubeVirt VMI SSH connectivity (see [Kube Virt Checks](health-checks/virt-checks.md))
 - **Object state checks** — monitors Kubernetes resource conditions such as Pod readiness and Deployment availability (see [Object State Health Checks](health-checks/object-state.md))
+- **GPU checks** — monitors physical GPU availability (see [GPU Health Checks](health-checks/gpu.md))
 - **Custom plugins** — extend the system with your own health check logic (see [Health Check Plugins](../developers-guide/health-check-plugins.md))
 
-Health checks are configured in the ```config.yaml``` under the `health_checks` key.
+Configure HTTP health checks in `config.yaml` under the `health_checks` key.
 
 The `http_health_check` plugin periodically checks the provided URLs based on the defined interval and records the results in Telemetry. The telemetry data includes:
 

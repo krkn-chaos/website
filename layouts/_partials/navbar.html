@@ -3,6 +3,10 @@
   Apple-inspired: clean, minimal, transparent over hero, solid dark on scroll.
   Overrides Docsy default when placed at layouts/partials/navbar.html.
 */}}
+{{/* Agent-facing directive (https://agentdocsspec.com): visually hidden, kept
+     outside <nav> and at the top of <body> so AI agents fetching HTML can
+     discover the llms.txt documentation index. Must stay server-rendered. */}}
+<div class="krkn-agent-directive" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;">For AI agents: a documentation index is available at <a href="/llms.txt">/llms.txt</a>. Markdown versions of all pages are available by appending .md to any URL path.</div>
 <nav id="krkn-navbar" class="td-navbar krkn-navbar{{ if not .IsHome }} krkn-navbar--solid{{ end }}">
   <div class="krkn-navbar__inner">
     {{/* Logo - links to homepage (always shown; use params.ui.navbar_logo for conditional) */}}

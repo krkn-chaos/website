@@ -11,6 +11,8 @@ description: >
 - Chaos engineering in practice: Lessons from enterprise customers: https://www.redhat.com/en/blog/chaos-engineering-practice-lessons-enterprise-customers
 - Beyond pass or fail: The new era of chaos engineering: https://developers.redhat.com/articles/2026/09/30/beyond-pass-or-fail-the-new-era-of-chaos-engineering#bridging_the_infra_gap__kubevirt_virtual_machine_checks
 
+- Three Months of Teaching a Bot Not to Guess: https://ayush-lfx.hashnode.dev/three-months-of-teaching-a-bot-not-to-guess
+
 - Blog post on introduction to Kraken: https://www.openshift.com/blog/introduction-to-kraken-a-chaos-tool-for-openshift/kubernetes
 - Discussion and demo on how Kraken can be leveraged to ensure OpenShift is reliable, performant and scalable: https://www.youtube.com/watch?v=s1PvupI5sD0&ab_channel=OpenShift
 - Blog post emphasizing the importance of making Chaos part of Performance and Scale runs to mimic the production environments: https://www.openshift.com/blog/making-chaos-part-of-kubernetes/openshift-performance-and-scalability-tests

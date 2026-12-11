@@ -1,0 +1,28 @@
+# Allowed values for the `scenario_tags` front matter field on scenario pages
+# (content/en/docs/scenarios/<slug>/_index.md).
+#
+# - The order here is the order of the tag buttons on the scenarios landing page.
+# - Ids must be lowercase letters, digits and hyphens (e.g. "service-mesh");
+#   put spaces and capitals in the label.
+# - Any page using a tag that is not listed here fails the build.
+# - Only add a tag once at least one scenario actually uses it.
+- id: pod
+  label: Pod
+- id: node
+  label: Node
+- id: compute
+  label: Compute
+- id: network
+  label: Network
+- id: storage
+  label: Storage
+- id: application
+  label: Application
+- id: platform
+  label: Platform
+- id: cloud
+  label: Cloud
+- id: virtualization
+  label: Virtualization
+- id: gpu
+  label: GPU

@@ -3,6 +3,7 @@ title: Pod Scenarios
 description: 
 date: 2017-01-04
 weight: 3
+scenario_tags: [pod, application]
 aliases:
   - /docs/scenarios/pod-scenario/
 ---

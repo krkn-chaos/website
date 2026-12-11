@@ -143,6 +143,16 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <button class="scenario-filter__btn" data-filter="ai-accelerators" type="button" aria-pressed="false">AI &amp; Accelerators</button>
 </div>
 </div>
+<div class="scenario-filter__row">
+<span class="scenario-filter__label">Tags</span>
+<div class="scenario-filter__pills" role="group" aria-label="Filter by tag">
+{{< scenario-tag-filter >}}
+</div>
+<div class="scenario-filter__match" role="group" aria-label="Show scenarios matching any or all selected tags">
+<button class="scenario-filter__match-btn scenario-filter__match-btn--active" data-match="any" type="button" aria-pressed="true">Any</button>
+<button class="scenario-filter__match-btn" data-match="all" type="button" aria-pressed="false">All</button>
+</div>
+</div>
 <div class="scenario-filter__row scenario-filter__row--search">
 <label class="scenario-filter__label" for="scenario-filter-search">Search</label>
 <input class="scenario-filter__search" id="scenario-filter-search" type="search" placeholder="Search scenarios..." autocomplete="off" />
@@ -160,6 +170,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="pod-scenarios/">Pod Failures</a></h3>
 <span class="scenario-badge">pod_disruption_scenarios</span>
 <p class="scenario-description">Injects pod failures to test application resilience and recovery mechanisms</p>
+{{< scenario-tags "pod-scenarios" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -169,6 +180,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="container-scenarios/">Container Failures</a></h3>
 <span class="scenario-badge">container_scenarios</span>
 <p class="scenario-description">Injects container failures based on the provided kill signal</p>
+{{< scenario-tags "container-scenarios" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -178,6 +190,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="vmi-outage/">KubeVirt VM Outage</a></h3>
 <span class="scenario-badge">vmi_outage</span>
 <p class="scenario-description">Simulates VM-level disruptions by deleting Virtual Machine Instances to test resilience and recovery</p>
+{{< scenario-tags "vmi-outage" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -195,6 +208,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="node-scenarios/">Node Failures</a></h3>
 <span class="scenario-badge">node_scenarios</span>
 <p class="scenario-description">Injects node failures through OpenShift/Kubernetes and cloud APIs</p>
+{{< scenario-tags "node-scenarios" >}}
 <div class="cloud-badges">
 <span class="cloud-badge">Alibaba</span>
 <span class="cloud-badge">AWS</span>
@@ -213,6 +227,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="power-outages/">Power Outages</a></h3>
 <span class="scenario-badge">cluster_shut_down_scenarios</span>
 <p class="scenario-description">Shuts down the cluster for a specified duration and verifies cluster health upon restart</p>
+{{< scenario-tags "power-outages" >}}
 <div class="cloud-badges">
 <span class="cloud-badge">Alibaba</span>
 <span class="cloud-badge">AWS</span>
@@ -231,6 +246,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="zone-outages/">Zone Outages</a></h3>
 <span class="scenario-badge">zone_outages_scenarios</span>
 <p class="scenario-description">Creates zone outages to observe impact on cluster availability and application resilience</p>
+{{< scenario-tags "zone-outages" >}}
 <div class="cloud-badges">
 <span class="cloud-badge">AWS</span>
 <span class="cloud-badge">GCP</span>
@@ -241,6 +257,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="hog-scenarios/node-cpu-hog/">Node CPU Hog</a></h3>
 <span class="scenario-badge">hog_scenarios</span>
 <p class="scenario-description">Hogs CPU resources on targeted nodes to test resource contention</p>
+{{< scenario-tags "hog-scenarios/node-cpu-hog" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -250,6 +267,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="hog-scenarios/node-memory-hog/">Node Memory Hog</a></h3>
 <span class="scenario-badge">hog_scenarios</span>
 <p class="scenario-description">Hogs memory resources on targeted nodes to test memory pressure handling</p>
+{{< scenario-tags "hog-scenarios/node-memory-hog" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -259,6 +277,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="hog-scenarios/node-io-hog/">Node IO Hog</a></h3>
 <span class="scenario-badge">hog_scenarios</span>
 <p class="scenario-description">Hogs IO resources on targeted nodes to test disk performance degradation</p>
+{{< scenario-tags "hog-scenarios/node-io-hog" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -277,6 +296,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="network-chaos/">Network Chaos</a></h3>
 <span class="scenario-badge">network_chaos_scenarios</span>
 <p class="scenario-description">Introduces network latency, packet loss, and bandwidth restriction using tc and Netem</p>
+{{< scenario-tags "network-chaos" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -286,6 +306,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="pod-network-scenario/">Pod Network Chaos</a></h3>
 <span class="scenario-badge">pod_network_scenarios</span>
 <p class="scenario-description">Introduces network chaos at pod level including latency, packet loss, and bandwidth restriction</p>
+{{< scenario-tags "pod-network-scenario" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -295,6 +316,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="network-chaos-ng-scenarios/">Network Chaos NG</a></h3>
 <span class="scenario-badge">network_chaos_ng_scenarios</span>
 <p class="scenario-description">Next-generation network filtering scenarios with improved infrastructure</p>
+{{< scenario-tags "network-chaos-ng-scenarios" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -304,6 +326,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="dns-outage/">DNS Outages</a></h3>
 <span class="scenario-badge">network_chaos_ng_scenarios</span>
 <p class="scenario-description">Blocks all outgoing DNS traffic from pods, preventing hostname resolution</p>
+{{< scenario-tags "dns-outage" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -313,6 +336,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="etcd-split-brain/">ETCD Split Brain</a></h3>
 <span class="scenario-badge">network_chaos_ng_scenarios</span>
 <p class="scenario-description">Isolates etcd nodes to force leader re-election and test cluster resilience</p>
+{{< scenario-tags "etcd-split-brain" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -322,6 +346,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="aurora-disruption/">Aurora Disruption</a></h3>
 <span class="scenario-badge">network_chaos_ng_scenarios</span>
 <p class="scenario-description">Blocks MySQL and PostgreSQL traffic to AWS Aurora database engines</p>
+{{< scenario-tags "aurora-disruption" >}}
 <div class="cloud-badges">
 <span class="cloud-badge">AWS</span>
 </div>
@@ -331,6 +356,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="efs-disruption/">EFS Disruption</a></h3>
 <span class="scenario-badge">network_chaos_ng_scenarios</span>
 <p class="scenario-description">Blocks connections to AWS EFS, causing temporary failure of mounted volumes</p>
+{{< scenario-tags "efs-disruption" >}}
 <div class="cloud-badges">
 <span class="cloud-badge">AWS</span>
 </div>
@@ -349,6 +375,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="application-outages/">Application Outages</a></h3>
 <span class="scenario-badge">application_outages_scenarios</span>
 <p class="scenario-description">Isolates application Ingress/Egress traffic to test dependency handling and recovery timing</p>
+{{< scenario-tags "application-outages" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -358,6 +385,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="service-disruption-scenarios/">Service Disruption</a></h3>
 <span class="scenario-badge">service_disruption_scenarios</span>
 <p class="scenario-description">Deletes all objects within a namespace to test service recovery and data resilience</p>
+{{< scenario-tags "service-disruption-scenarios" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -367,6 +395,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="service-hijacking/">Service Hijacking</a></h3>
 <span class="scenario-badge">service_hijacking_scenarios</span>
 <p class="scenario-description">Hijacks service HTTP traffic to simulate custom responses and test client error handling</p>
+{{< scenario-tags "service-hijacking" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -376,6 +405,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="syn-flood/">Syn Flood</a></h3>
 <span class="scenario-badge">syn_flood_scenarios</span>
 <p class="scenario-description">Generates substantial TCP traffic directed at Kubernetes services to test DDoS resilience</p>
+{{< scenario-tags "syn-flood" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -385,6 +415,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="http-load/">HTTP Load</a></h3>
 <span class="scenario-badge">http_load_scenarios</span>
 <p class="scenario-description">Generates distributed HTTP load against target endpoints using Vegeta load testing pods deployed inside the cluster</p>
+{{< scenario-tags "http-load" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -403,6 +434,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="pvc-scenario/">PVC Disk Fill</a></h3>
 <span class="scenario-badge">pvc_scenarios</span>
 <p class="scenario-description">Fills up PersistentVolumeClaims to test disk space exhaustion handling</p>
+{{< scenario-tags "pvc-scenario" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -412,6 +444,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="vmi-pvc-fill/">VMI PVC Fill</a></h3>
 <span class="scenario-badge">vmi_pvc_fill_scenarios</span>
 <p class="scenario-description">Fills filesystem or block PVC storage attached to a KubeVirt VMI</p>
+{{< scenario-tags "vmi-pvc-fill" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">KubeVirt</span>
 </div>
@@ -421,6 +454,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="storage-throttle/">Storage I/O Throttle</a></h3>
 <span class="scenario-badge">storage_throttle_scenarios</span>
 <p class="scenario-description">Limits read/write IOPS and bandwidth on PVC-backed volumes using Linux cgroup I/O controls</p>
+{{< scenario-tags "storage-throttle" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -438,6 +472,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="time-scenarios/">Time Skew</a></h3>
 <span class="scenario-badge">time_scenarios</span>
 <p class="scenario-description">Skews system time and date to test time-sensitive applications and certificate handling</p>
+{{< scenario-tags "time-scenarios" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>
@@ -455,6 +490,7 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <h3><a href="gpu-device-plugin-scenario/">GPU Device Plugin</a></h3>
 <span class="scenario-badge">pod_disruption_scenarios</span>
 <p class="scenario-description">Kills NVIDIA device plugin pods on GPU nodes and verifies they recover</p>
+{{< scenario-tags "gpu-device-plugin-scenario" >}}
 <div class="cloud-badges">
 <span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
 </div>

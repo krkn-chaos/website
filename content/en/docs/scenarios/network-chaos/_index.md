@@ -3,6 +3,7 @@ title: Network Chaos Scenario
 description:
 date: 2017-01-04
 weight: 3
+scenario_tags: [network, node]
 aliases:
   - /docs/scenarios/network-chaos-scenario/
 ---

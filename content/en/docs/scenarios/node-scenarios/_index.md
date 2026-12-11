@@ -3,6 +3,7 @@ title: Node Scenarios
 description:
 date: 2017-01-04
 weight: 3
+scenario_tags: [node, cloud]
 ---
 
 <krkn-hub-scenario id="node-scenarios">

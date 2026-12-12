@@ -8,15 +8,15 @@ weight: 2
 
 Health checks provide real-time visibility into the impact of chaos scenarios on application availability and performance. They run continuously in the background throughout the chaos run, detecting outages, measuring downtime duration, and recording results in telemetry.
 
-Krkn supports multiple health check types through a plugin-based architecture:
+Krkn supports multiple health check types through a plugin-based architecture. Health checks are configured in the ```config.yaml``` under the `health_checks` key.
 
-- **`http_health_check`** — monitors HTTP/HTTPS endpoints (documented on this page)
-- **Prometheus checks** — evaluates PromQL expressions from an alert profile before, during, and after chaos (see [Prometheus Alert Health Checks](health-checks/prometheus-alerts.md))
-- **`virt_health_check`** — monitors KubeVirt VMI SSH connectivity (see [Kube Virt Checks](health-checks/virt-checks.md))
-- **Object state checks** — monitors Kubernetes resource conditions such as Pod readiness and Deployment availability (see [Object State Health Checks](health-checks/object-state.md))
-- **Custom plugins** — extend the system with your own health check logic (see [Health Check Plugins](../developers-guide/health-check-plugins.md))
+### Health Check Types
 
-Health checks are configured in the ```config.yaml``` under the `health_checks` key.
+- **[HTTP Health Checks](#sample-health-check-config)** — monitors HTTP/HTTPS endpoints (documented on this page)
+- **[Prometheus Alert Health Checks](health-checks/prometheus-alerts.md)** — evaluates PromQL expressions from an alert profile before, during, and after chaos
+- **[KubeVirt Health Checks](health-checks/virt-checks.md)** — monitors KubeVirt VMI SSH connectivity
+- **[Object State Health Checks](health-checks/object-state.md)** — monitors Kubernetes resource conditions such as Pod readiness and Deployment availability
+- **[Health Check Plugins](../developers-guide/health-check-plugins.md)** — extend the system with your own health check logic
 
 The `http_health_check` plugin periodically checks the provided URLs based on the defined interval and records the results in Telemetry. The telemetry data includes:
 
@@ -183,8 +183,80 @@ Krkn config file instead.
 used by Krkn-Hub. A `url` field inside a YAML `health_checks.config` list still accepts one URL per
 entry.
 
+### Advanced Features
+
+- **[Health Check Run Timing (`run_during`)](health-checks/run-during.md)** — control when health checks execute (pre, during, post chaos)
+- **[Exit on Failure](health-checks/run-during.md#exit-codes)** — control chaos execution based on health check results
+- **[Telemetry Integration](telemetry.md)** — track health metrics and downtime
+
+### Quick Reference
+
+#### Run Timing Options
+
+A health check config takes one `run_during` key. The options below are alternatives, so choose one of them. A list runs the check at each phase you name.
+
+```yaml
+# Before chaos only
+health_checks:
+    run_during: "pre"
+```
+
+```yaml
+# During chaos only (default)
+health_checks:
+    run_during: "during"
+```
+
+```yaml
+# After chaos only
+health_checks:
+    run_during: "post"
+```
+
+```yaml
+# Before and after chaos, not during
+health_checks:
+    run_during: ["pre", "post"]
+```
+
+```yaml
+# Before, during, and after chaos
+health_checks:
+    run_during: ["pre", "during", "post"]
+```
+
+#### Health Check Types in Config
+
+```yaml
+# HTTP endpoints
+health_checks:
+    interval: 5
+    run_during: "during"
+    config:
+        - url: "http://my-app/health"
+
+# VMI SSH connectivity
+kubevirt_checks:
+    interval: 10
+    run_during: "during"
+    namespace: "vms"
+
+# Kubernetes object conditions
+object_state_checks:
+    interval: 5
+    run_during: "during"
+    config:
+        - name: "etcd-ready"
+          kind: "Pod"
+          object_name: "etcd-.*"
+          namespace: "kube-system"
+          condition: {type: "Ready", status: "True"}
+```
+
 ### See Also
 
+- [Health Check Run Timing (`run_during`)](health-checks/run-during.md) — control when health checks execute during chaos
 - [Kube Virt Checks](health-checks/virt-checks.md) — monitor KubeVirt VMI SSH connectivity during chaos
 - [Object State Health Checks](health-checks/object-state.md) — monitor Kubernetes resource conditions during chaos
+- [Prometheus Alert Health Checks](health-checks/prometheus-alerts.md) — evaluate PromQL alert profiles during chaos
 - [Health Check Plugins](../developers-guide/health-check-plugins.md) — create a custom health check plugin

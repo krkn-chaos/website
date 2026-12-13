@@ -521,11 +521,14 @@ krknctl operator uninstall --kubeconfig ~/.kube/config --delete-namespace
 
 - #### `backup <namespace> [flags]`:
 
-Exports operator admin settings—including users, groups, categories, targets, target authentication, provider registrations, provider configuration, cloud credentials, workflow templates, completed scenario/graph run history, and generated reports—from the specified namespace into a timestamped `.tar.gz` archive. This backup contains sensitive information, so treat the archive securely.
+Exports operator admin settings—including users, groups, categories, targets, target authentication, OIDC identity provider configuration, provider registrations, provider configuration, cloud credentials, workflow templates, completed scenario/graph run history, and generated reports—from the specified namespace into a timestamped encrypted `.tar.gz.enc` archive. Encryption is required by default; a plaintext `.tar.gz` archive can be created only with `--allow-unencrypted`. This backup contains sensitive information, so treat the archive securely.
 
-Namespace and cluster-specific metadata are normalized so the archive can be restored to another namespace or cluster. Active runs and unrelated runtime state are excluded. Completed, failed, and partially failed scenario/graph run history is included. The JWT signing Secret is intentionally excluded.
+Namespace and cluster-specific metadata are normalized so the archive can be restored to another namespace or cluster. Active runs and unrelated runtime state are excluded. Completed, failed, partially failed, and cancelled scenario/graph run history is included. The JWT signing Secret is intentionally excluded.
 
 ```bash
+# Encrypted backups require a passphrase of at least 15 characters.
+export KRKNCTL_BACKUP_PASSPHRASE='your-15-character-or-longer-passphrase'
+
 # Back up from the default namespace
 krknctl operator backup krkn-operator-system
 
@@ -534,6 +537,24 @@ krknctl operator backup krkn-operator-system --output /tmp/backups
 
 # Back up a KinD-based installation
 krknctl operator backup krkn-operator-system --kind --cluster-name krkn-operator
+
+# Back up and upload to S3
+krknctl operator backup krkn-operator-system \
+  --s3-bucket my-backup-bucket --s3-region us-west-2
+
+# Back up and upload to an HTTPS endpoint
+krknctl operator backup krkn-operator-system \
+  --upload-url https://storage.example.com/presigned-put-url
+```
+
+To explicitly create a plaintext backup instead, remove the passphrase from
+the environment and opt in:
+
+```bash
+unset KRKNCTL_BACKUP_PASSPHRASE
+krknctl operator backup krkn-operator-system \
+  --output /tmp/backups \
+  --allow-unencrypted
 ```
 
 ##### Supported flags:
@@ -544,25 +565,79 @@ krknctl operator backup krkn-operator-system --kind --cluster-name krkn-operator
 | `--kubeconfig` | `~/.kube/config` | Path to kubeconfig |
 | `--kind` | `false` | Use the kubeconfig created for a KinD cluster (only used if kind cluster was created through the `krknctl operator install` command) |
 | `--cluster-name` | `krkn-operator` | KinD cluster name (only used with `--kind`) |
-| `--passphrase` | | Encrypt the archive with AES-256-GCM (or set `KRKNCTL_BACKUP_PASSPHRASE`) |
+| `--passphrase` | | Passphrase for the encrypted archive (or set `KRKNCTL_BACKUP_PASSPHRASE`) |
+| `--allow-unencrypted` | `false` | Explicitly allow creation of a plaintext archive |
+| `--s3-bucket` | | Upload the archive to an S3 bucket (or set `KRKN_BACKUP_S3_BUCKET`) |
+| `--s3-prefix` | `krkn-operator/backups` | S3 object key prefix |
+| `--s3-region` | `us-east-1` | AWS region for the bucket |
+| `--s3-endpoint` | | Custom S3-compatible endpoint URL (must use HTTPS) |
+| `--s3-kms-key-id` | | KMS key ID for server-side encryption |
+| `--upload-url` | | Upload the archive with HTTPS PUT to this URL (or set `KRKN_BACKUP_UPLOAD_URL`) |
 
-When `--passphrase` is provided, the archive is encrypted and saved as `.tar.gz.enc` instead of `.tar.gz`. Each archive uses a fresh random salt for PBKDF2 key derivation and a separate random nonce for AES-GCM encryption.
+Encryption is required by default. Use `--allow-unencrypted` to explicitly create a plaintext `.tar.gz` archive. Each encrypted archive uses a fresh random salt for PBKDF2 key derivation and a separate random nonce for AES-GCM encryption.
+
+##### S3 upload
+
+When `--s3-bucket` is set, the archive is uploaded to S3 using the AWS SDK default
+credential chain (environment variables, shared credentials file, IAM role, IRSA,
+or EKS Pod Identity). The upload uses server-side encryption (AES-256 by default,
+or KMS when `--s3-kms-key-id` is supplied) and returns a short-lived presigned
+download URL. Archives are uploaded with `If-None-Match: *` to prevent silent
+overwrites.
+
+| Environment Variable | Description |
+|----------------------|-------------|
+| `KRKN_BACKUP_S3_BUCKET` | S3 bucket name (alternative to `--s3-bucket`) |
+| `KRKN_BACKUP_S3_PREFIX` | Object key prefix (default: `krkn-operator/backups`) |
+| `KRKN_BACKUP_S3_REGION` | AWS region (default: `us-east-1`) |
+| `KRKN_BACKUP_S3_ENDPOINT` | Custom S3-compatible endpoint URL |
+| `KRKN_BACKUP_S3_FORCE_PATH_STYLE` | Use path-style addressing (`true`/`false`) |
+| `KRKN_BACKUP_S3_PRESIGN_TTL` | Presigned URL lifetime, e.g. `30m` (max 24h, default 15m) |
+| `KRKN_BACKUP_S3_KMS_KEY_ID` | KMS key ID, alias, or ARN for server-side encryption |
+
+##### HTTPS upload
+
+When `--upload-url` is set, the archive is uploaded via HTTPS PUT. The URL must use
+the `https` scheme. Presigned query parameters are allowed, but embedded credentials
+and URL fragments are rejected. If the same URL will be used for restore, the
+destination must also support HTTPS GET.
+
+`KRKN_BACKUP_UPLOAD_URL` can be used instead of `--upload-url`.
 
 <br/>
 
-- #### `restore <archive-path> <namespace> [flags]`:
+- #### `restore <archive-path-or-url> <namespace> [flags]`:
 
-Restores supported operator resources from a `.tar.gz` or `.tar.gz.enc` archive into the target namespace. Existing resources represented in the archive are updated, and missing resources are created. Unrelated destination resources are not deleted.
+Restores supported operator resources from a local `.tar.gz` or `.tar.gz.enc`
+archive into the target namespace. The source may also be an HTTPS URL or an
+`s3://bucket/key` object reference. Existing resources represented in the archive
+are updated, and missing resources are created. Unrelated destination resources
+are not deleted.
 
 Source-cluster provider registrations are not copied to the destination. Standalone krknctl does not apply provider settings; it reports a warning instead. The krkn-operator integration migrates compatible provider settings when a matching destination provider is available.
 
 ```bash
-# Restore to a namespace
-krknctl operator restore krkn-backup-20261007-143022.tar.gz krkn-operator-system
+# Set KRKNCTL_BACKUP_PASSPHRASE to the same passphrase used during backup.
+export KRKNCTL_BACKUP_PASSPHRASE='your-15-character-or-longer-passphrase'
+
+# Restore an encrypted archive to a namespace
+krknctl operator restore krkn-backup-20261007-143022.tar.gz.enc krkn-operator-system
 
 # Restore a KinD-based installation
-krknctl operator restore krkn-backup-20261007-143022.tar.gz krkn-operator-system \
+krknctl operator restore krkn-backup-20261007-143022.tar.gz.enc krkn-operator-system \
   --kind --cluster-name krkn-operator
+
+# Restore a plaintext archive only when explicitly allowed
+krknctl operator restore krkn-backup-20261007-143022.tar.gz krkn-operator-system \
+  --allow-unencrypted
+
+# Restore from an HTTPS URL
+krknctl operator restore https://storage.example.com/backup.tar.gz.enc \
+  krkn-operator-system
+
+# Restore from an S3 object
+krknctl operator restore s3://my-backup-bucket/krkn-operator/backups/backup.tar.gz.enc \
+  krkn-operator-system
 ```
 
 {{% alert title="Warning" %}}
@@ -576,9 +651,21 @@ Restoring updates or creates the resources contained in the archive. Verify the 
 | `--kubeconfig` | `~/.kube/config` | Path to kubeconfig |
 | `--kind` | `false` | Use the kubeconfig created for a KinD cluster |
 | `--cluster-name` | `krkn-operator` | KinD cluster name (only used with `--kind`) |
-| `--passphrase` | | Decrypt an encrypted archive (or set `KRKNCTL_BACKUP_PASSPHRASE`) |
+| `--passphrase` | | Passphrase for an encrypted archive (or set `KRKNCTL_BACKUP_PASSPHRASE`) |
+| `--allow-unencrypted` | `false` | Explicitly allow restoring a plaintext archive |
 
-If the archive is encrypted (`.tar.gz.enc`), you must provide the same passphrase used during backup. If you omit `--passphrase` on an encrypted archive, the restore will fail with a message indicating the archive appears to be encrypted.
+If the archive is encrypted (`.tar.gz.enc`), you must provide the same passphrase used during backup. Passphrases must be at least 15 characters. Plaintext archives (`.tar.gz`) are rejected unless `--allow-unencrypted` is supplied. Supplying a passphrase for a plaintext archive is also rejected.
+
+##### Remote restore sources
+
+**HTTPS URLs**: The URL must use the `https` scheme. Downloads reject embedded
+credentials, private/loopback destinations, and unsafe redirects. The archive
+is downloaded to a temporary file, restored, and cleaned up automatically.
+
+**S3 object references** (`s3://bucket/key`): The bucket and object key come from
+the URI. The AWS SDK default credential chain and S3 connection environment
+variables provide authentication, region, and any custom HTTPS endpoint. The
+object is streamed to a temporary file and restored locally.
 
 <br/>
 

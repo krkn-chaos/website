@@ -8,15 +8,15 @@ weight: 2
 
 Health checks provide real-time visibility into the impact of chaos scenarios on application availability and performance. They run continuously in the background throughout the chaos run, detecting outages, measuring downtime duration, and recording results in telemetry.
 
-Krkn supports multiple health check types through a plugin-based architecture:
+Krkn supports multiple health check types through a plugin-based architecture. Health checks are configured in the ```config.yaml``` under the `health_checks` key.
 
-- **`http_health_check`** — monitors HTTP/HTTPS endpoints (documented on this page)
-- **Prometheus checks** — evaluates PromQL expressions from an alert profile before, during, and after chaos (see [Prometheus Alert Health Checks](health-checks/prometheus-alerts.md))
-- **`virt_health_check`** — monitors KubeVirt VMI SSH connectivity (see [Kube Virt Checks](health-checks/virt-checks.md))
-- **Object state checks** — monitors Kubernetes resource conditions such as Pod readiness and Deployment availability (see [Object State Health Checks](health-checks/object-state.md))
-- **Custom plugins** — extend the system with your own health check logic (see [Health Check Plugins](../developers-guide/health-check-plugins.md))
+### Health Check Types
 
-Health checks are configured in the ```config.yaml``` under the `health_checks` key.
+- **[HTTP Health Checks](#sample-health-check-config)** — monitors HTTP/HTTPS endpoints (documented on this page)
+- **[Prometheus Alert Health Checks](health-checks/prometheus-alerts.md)** — evaluates PromQL expressions from an alert profile before, during, and after chaos
+- **[KubeVirt Health Checks](health-checks/virt-checks.md)** — monitors KubeVirt VMI SSH connectivity
+- **[Object State Health Checks](health-checks/object-state.md)** — monitors Kubernetes resource conditions such as Pod readiness and Deployment availability
+- **[Health Check Plugins](../developers-guide/health-check-plugins.md)** — extend the system with your own health check logic
 
 The `http_health_check` plugin periodically checks the provided URLs based on the defined interval and records the results in Telemetry. The telemetry data includes:
 
@@ -112,8 +112,151 @@ health_checks:
         ],
 ```
 
+### Multiple Health Check URLs with krkn-hub
+
+In Krkn-Hub, `HEALTH_CHECK_URL` accepts either one URL or a comma-separated list of URLs. Before
+the scenario starts, Krkn-Hub splits the value and writes one entry under `health_checks.config`
+for each URL, so a single run can monitor several applications without editing `config.yaml` by
+hand.
+
+```bash
+export HEALTH_CHECK_URL="http://app-a/health,http://app-b/ready"
+```
+
+Each URL becomes its own entry, and every entry receives the same values from the other health
+check variables:
+
+```yaml
+health_checks:
+  config:
+    - url: "http://app-a/health"
+      bearer_token: "token123"
+      auth: ""
+      exit_on_failure: True
+      verify_url: False
+    - url: "http://app-b/ready"
+      bearer_token: "token123"
+      auth: ""
+      exit_on_failure: True
+      verify_url: False
+```
+
+The shared settings are:
+
+| Variable | Purpose |
+|----------|---------|
+| `HEALTH_CHECK_BEARER_TOKEN` | Bearer token sent with every health check request. |
+| `HEALTH_CHECK_AUTH` | Username and password tuple for basic authentication. |
+| `HEALTH_CHECK_EXIT_ON_FAILURE` | Exit the run when a health check fails. |
+| `HEALTH_CHECK_VERIFY` | SSL verification of the URL, rendered as `verify_url`. |
+
+To produce the configuration shown above:
+
+```bash
+export HEALTH_CHECK_URL="http://app-a/health,http://app-b/ready"
+export HEALTH_CHECK_BEARER_TOKEN="token123"
+export HEALTH_CHECK_AUTH=""
+export HEALTH_CHECK_EXIT_ON_FAILURE=True
+export HEALTH_CHECK_VERIFY=False
+```
+
+This only changes how Krkn-Hub builds the `config` list. The health check engine behaves exactly as
+it does for a hand-written YAML list.
+
+Spaces around each URL are trimmed and empty items are ignored, so extra commas are harmless:
+
+```bash
+export HEALTH_CHECK_URL="http://app-a/health, http://app-b/ready,,"
+```
+
+The example above produces the same two entries, with `http://app-a/health` and
+`http://app-b/ready` stripped of surrounding whitespace.
+
+Supplying a single URL works exactly as it did before, and leaving `HEALTH_CHECK_URL` unset or
+empty renders the same single empty entry as previous versions.
+
+Commas are the delimiter, so a URL that contains a literal comma cannot be expressed through
+`HEALTH_CHECK_URL`. For such an endpoint, write the `health_checks.config` list directly in the
+Krkn config file instead.
+
+**Note:** the comma-separated format applies only to the `HEALTH_CHECK_URL` environment variable
+used by Krkn-Hub. A `url` field inside a YAML `health_checks.config` list still accepts one URL per
+entry.
+
+### Advanced Features
+
+- **[Health Check Run Timing (`run_during`)](health-checks/run-during.md)** — control when health checks execute (pre, during, post chaos)
+- **[Exit on Failure](health-checks/run-during.md#exit-codes)** — control chaos execution based on health check results
+- **[Telemetry Integration](telemetry.md)** — track health metrics and downtime
+
+### Quick Reference
+
+#### Run Timing Options
+
+A health check config takes one `run_during` key. The options below are alternatives, so choose one of them. A list runs the check at each phase you name.
+
+```yaml
+# Before chaos only
+health_checks:
+    run_during: "pre"
+```
+
+```yaml
+# During chaos only (default)
+health_checks:
+    run_during: "during"
+```
+
+```yaml
+# After chaos only
+health_checks:
+    run_during: "post"
+```
+
+```yaml
+# Before and after chaos, not during
+health_checks:
+    run_during: ["pre", "post"]
+```
+
+```yaml
+# Before, during, and after chaos
+health_checks:
+    run_during: ["pre", "during", "post"]
+```
+
+#### Health Check Types in Config
+
+```yaml
+# HTTP endpoints
+health_checks:
+    interval: 5
+    run_during: "during"
+    config:
+        - url: "http://my-app/health"
+
+# VMI SSH connectivity
+kubevirt_checks:
+    interval: 10
+    run_during: "during"
+    namespace: "vms"
+
+# Kubernetes object conditions
+object_state_checks:
+    interval: 5
+    run_during: "during"
+    config:
+        - name: "etcd-ready"
+          kind: "Pod"
+          object_name: "etcd-.*"
+          namespace: "kube-system"
+          condition: {type: "Ready", status: "True"}
+```
+
 ### See Also
 
+- [Health Check Run Timing (`run_during`)](health-checks/run-during.md) — control when health checks execute during chaos
 - [Kube Virt Checks](health-checks/virt-checks.md) — monitor KubeVirt VMI SSH connectivity during chaos
 - [Object State Health Checks](health-checks/object-state.md) — monitor Kubernetes resource conditions during chaos
+- [Prometheus Alert Health Checks](health-checks/prometheus-alerts.md) — evaluate PromQL alert profiles during chaos
 - [Health Check Plugins](../developers-guide/health-check-plugins.md) — create a custom health check plugin

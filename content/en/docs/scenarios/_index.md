@@ -452,6 +452,15 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <div class="scenario-grid">
 
 <div class="scenario-card">
+<h3><a href="gpu-compute-pressure/">GPU Compute Pressure</a></h3>
+<span class="scenario-badge">gpu_scenarios</span>
+<p class="scenario-description">Runs CUDA batches to create compute contention on selected GPUs</p>
+<div class="cloud-badges">
+<span class="cloud-badge">NVIDIA</span>
+</div>
+</div>
+
+<div class="scenario-card">
 <h3><a href="gpu-device-plugin-scenario/">GPU Device Plugin</a></h3>
 <span class="scenario-badge">pod_disruption_scenarios</span>
 <p class="scenario-description">Kills NVIDIA device plugin pods on GPU nodes and verifies they recover</p>
@@ -461,18 +470,9 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 </div>
 
 <div class="scenario-card">
-<h3><a href="gpu-vram-pressure/">GPU VRAM Pressure</a></h3>
+<h3><a href="gpu-power-limit/">GPU Power Limit</a></h3>
 <span class="scenario-badge">gpu_scenarios</span>
-<p class="scenario-description">Allocates and holds GPU memory to reduce the VRAM available to workloads</p>
-<div class="cloud-badges">
-<span class="cloud-badge">NVIDIA</span>
-</div>
-</div>
-
-<div class="scenario-card">
-<h3><a href="gpu-compute-pressure/">GPU Compute Pressure</a></h3>
-<span class="scenario-badge">gpu_scenarios</span>
-<p class="scenario-description">Runs CUDA batches to create compute contention on selected GPUs</p>
+<p class="scenario-description">Lowers the GPU board power cap and restores it after the test</p>
 <div class="cloud-badges">
 <span class="cloud-badge">NVIDIA</span>
 </div>
@@ -488,9 +488,9 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 </div>
 
 <div class="scenario-card">
-<h3><a href="gpu-power-limit/">GPU Power Limit</a></h3>
+<h3><a href="gpu-vram-pressure/">GPU VRAM Pressure</a></h3>
 <span class="scenario-badge">gpu_scenarios</span>
-<p class="scenario-description">Lowers the GPU board power cap and restores it after the test</p>
+<p class="scenario-description">Allocates and holds GPU memory to reduce the VRAM available to workloads</p>
 <div class="cloud-badges">
 <span class="cloud-badge">NVIDIA</span>
 </div>

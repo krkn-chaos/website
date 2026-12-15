@@ -1,6 +1,7 @@
 ---
 title: GPU Compute Pressure
 description: Run FP32 CUDA batches to create compute contention on the selected GPUs.
+date: 2017-01-04
 weight: 3
 gpu_fault: compute-pressure
 ---

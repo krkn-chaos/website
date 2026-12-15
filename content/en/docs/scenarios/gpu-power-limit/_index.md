@@ -1,6 +1,7 @@
 ---
 title: GPU Power Limit
 description: Lower the GPU board power cap to test workloads under a tighter power budget. Krkn verifies the enforced cap and restores the previous cap at teardown.
+date: 2017-01-04
 weight: 3
 gpu_fault: power-limit
 ---

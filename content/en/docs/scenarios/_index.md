@@ -470,12 +470,52 @@ Many pod scenarios now support the `exclude_label` parameter to protect critical
 <div class="scenario-grid">
 
 <div class="scenario-card">
+<h3><a href="gpu-compute-pressure/">GPU Compute Pressure</a></h3>
+<span class="scenario-badge">gpu_scenarios</span>
+<p class="scenario-description">Runs CUDA batches to create compute contention on selected GPUs</p>
+{{< scenario-categories "gpu-compute-pressure" >}}
+<div class="cloud-badges">
+<span class="cloud-badge">NVIDIA</span>
+</div>
+</div>
+
+<div class="scenario-card">
 <h3><a href="gpu-device-plugin-scenario/">GPU Device Plugin</a></h3>
 <span class="scenario-badge">pod_disruption_scenarios</span>
 <p class="scenario-description">Kills NVIDIA device plugin pods on GPU nodes and verifies they recover</p>
 {{< scenario-categories "gpu-device-plugin-scenario" >}}
 <div class="cloud-badges">
-<span class="cloud-badge cloud-badge--agnostic">Cloud Agnostic</span>
+<span class="cloud-badge">NVIDIA</span>
+</div>
+</div>
+
+<div class="scenario-card">
+<h3><a href="gpu-power-limit/">GPU Power Limit</a></h3>
+<span class="scenario-badge">gpu_scenarios</span>
+<p class="scenario-description">Lowers the GPU board power cap and restores it after the test</p>
+{{< scenario-categories "gpu-power-limit" >}}
+<div class="cloud-badges">
+<span class="cloud-badge">NVIDIA</span>
+</div>
+</div>
+
+<div class="scenario-card">
+<h3><a href="gpu-sm-clock-limit/">GPU SM Clock Limit</a></h3>
+<span class="scenario-badge">gpu_scenarios</span>
+<p class="scenario-description">Locks the GPU SM clock at a supported frequency to limit compute performance</p>
+{{< scenario-categories "gpu-sm-clock-limit" >}}
+<div class="cloud-badges">
+<span class="cloud-badge">NVIDIA</span>
+</div>
+</div>
+
+<div class="scenario-card">
+<h3><a href="gpu-vram-pressure/">GPU VRAM Pressure</a></h3>
+<span class="scenario-badge">gpu_scenarios</span>
+<p class="scenario-description">Allocates and holds GPU memory to reduce the VRAM available to workloads</p>
+{{< scenario-categories "gpu-vram-pressure" >}}
+<div class="cloud-badges">
+<span class="cloud-badge">NVIDIA</span>
 </div>
 </div>
 

@@ -1,0 +1,24 @@
+{{- /*
+  Recursive partial used by layouts/home.llms.txt.
+  Renders one documentation section (heading + page links) and recurses into
+  its child sections. Context: dict with "s" (the section page) and "p" (the
+  heading prefix, e.g. "##" or "###").
+*/ -}}
+{{- $s := .s -}}
+{{- $p := .p -}}
+{{- $child := printf "%s#" $p -}}
+{{- $desc := or $s.Params.description ($s.Summary | plainify | chomp | truncate 120) -}}
+{{ $p }} {{ $s.Title }}
+
+{{- with $s.OutputFormats.Get "markdown" }}
+- [{{ $s.Title }} overview]({{ .Permalink }}){{ with $desc }}: {{ . }}{{ end }}
+{{- end }}
+{{- range $s.RegularPages.ByWeight }}
+{{- $page := . }}
+{{- with .OutputFormats.Get "markdown" }}
+- [{{ $page.Title }}]({{ .Permalink }}){{ with or $page.Params.description ($page.Summary | plainify | chomp | truncate 120) }}: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+{{- range $s.Sections.ByWeight }}
+{{ partial "llms-section.txt" (dict "s" . "p" $child) }}
+{{- end }}

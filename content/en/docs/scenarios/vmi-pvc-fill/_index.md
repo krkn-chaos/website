@@ -2,7 +2,7 @@
 title: VMI PVC Fill
 description: Fills filesystem or block PVC storage attached to a KubeVirt VirtualMachineInstance
 date: 2026-10-28
-weight: 4
+weight: 3
 scenario_categories: [storage-data]
 ---
 

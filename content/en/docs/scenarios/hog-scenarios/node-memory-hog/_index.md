@@ -3,7 +3,7 @@ title: Memory Hog Scenario
 description:
 date: 2017-01-04
 weight: 2
-scenario_tags: [node, compute]
+scenario_categories: [node-cluster]
 aliases:
   - /docs/scenarios/hog-scenarios/memory-hog-scenario/
 ---

@@ -3,7 +3,7 @@ title: Aurora Disruption Scenario
 description: 
 date: 2017-01-04
 weight: 3
-scenario_tags: [network, storage, cloud]
+scenario_categories: [network, storage-data]
 ---
 
 <!-- krkn-hub-scenario: none. This page runs the pod-network-filter image with

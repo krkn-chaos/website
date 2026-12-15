@@ -3,7 +3,7 @@ title: Power Outage Scenarios
 description:
 date: 2017-01-04
 weight: 3
-scenario_tags: [node, platform, cloud]
+scenario_categories: [node-cluster]
 aliases:
   - /docs/scenarios/power-outage-scenarios/
 ---

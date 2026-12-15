@@ -3,7 +3,7 @@ title: VMI PVC Fill
 description: Fills filesystem or block PVC storage attached to a KubeVirt VirtualMachineInstance
 date: 2026-10-28
 weight: 4
-scenario_tags: [storage, virtualization]
+scenario_categories: [storage-data]
 ---
 
 <krkn-hub-scenario id="vmi-pvc-fill">

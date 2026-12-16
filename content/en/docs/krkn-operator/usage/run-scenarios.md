@@ -79,14 +79,32 @@ You can **select** from saved cloud credentials but **cannot create** new ones. 
 
 Selecting a credential stores only the credential **name** on the run (`cloudCredentialRef`). The console and API **strip** plaintext cloud environment variables from the payload so they cannot land in the Custom Resource. The operator injects secret values into the scenario pod via `SecretKeyRef`.
 
-### 5. Mount Files
+#### File Parameters
 
-Optionally attach configuration files previously uploaded through [File Management](../file-management/). Files are available via a select dropdown.
+When a scenario declares a file-based parameter (for example `ALERTS_PATH` or `METRICS_PATH`), the field renders a **managed-file dropdown** instead of a free-text path:
 
-### 6. Preview
+1. Select a file previously uploaded through [File Management](../file-management/). The dropdown lists files visible to your group, with each option showing the file's **type** (for example `alerts`, or the derived `workflow`/`resiliency` labels) and **category colors** to help you find the right file. The operator mounts the selected file at the parameter's declared mount path and points the scenario at it — you never type a mount path.
+2. Or keep **Use default (`<path>`)** to use the scenario image's built-in default file.
+
+{{% notice info %}}
+The default file ships inside the krkn scenario image — it is already present at the declared path when the scenario runs, so nothing needs to be uploaded or configured in [File Management](../file-management/) to use it. Select a managed file only when you want to replace the built-in default with your own.
+{{% /notice %}}
+
+{{% notice info %}}
+Replaying or rerunning a past job leaves file parameters unset, so the scenario defaults apply. Select a file from the dropdown only if the replay should use a different one.
+{{% /notice %}}
+
+Additional behavior to be aware of:
+
+- A file already mounted at a different path for another parameter cannot be selected again — each file is mounted at exactly one path per run
+- If the scenario schema declares no mount path for a file parameter, the field shows a warning instead of a dropdown. Contact the scenario author, or enter a path manually if the field allows it
+- Parameters declared as `file_base64` keep their direct upload control
+- File-parameter dropdowns require scenario images that declare `type: file` with a `mount_path` in their parameter schema
+
+### 5. Preview
 
 Review a summary of all configured parameters before execution.
 
-### 7. Run
+### 6. Run
 
 Launch the scenario. You are redirected to the [Jobs](../jobs/) page where you can monitor the execution in real time.

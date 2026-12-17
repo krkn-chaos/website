@@ -31,7 +31,7 @@ A visual drag-and-drop editor for designing complex chaos workflows. Build graph
    - **Scenario**: Select the chaos scenario to run
    - **Parameters**: Set mandatory and optional parameters
    - **Cloud credential**: Optionally load a saved cloud credential for cloud-dependent scenarios
-   - **Files**: Mount any required configuration files
+   - **Files**: Select managed files for file-type parameters (for example `ALERTS_PATH`, `METRICS_PATH`) from a dropdown — or keep each parameter's default. See [File Parameters](../run-scenarios/#file-parameters)
 
 ### Connecting Nodes
 
@@ -60,7 +60,7 @@ A visual drag-and-drop editor for designing complex chaos workflows. Build graph
 
 ## Node Configuration
 
-Each node is configured exactly like a [single scenario](../run-scenarios/): select a registry, choose a scenario, set mandatory/optional/global parameters, optionally load a cloud credential, and mount files.
+Each node is configured exactly like a [single scenario](../run-scenarios/): select a registry, choose a scenario, set mandatory/optional/global parameters, optionally load a cloud credential, and select managed files for [file-type parameters](../run-scenarios/#file-parameters).
 
 ### Global Parameters in Workflows
 
@@ -114,7 +114,7 @@ Only fully configured nodes can be connected and executed.
 Enable the Resiliency Score on a workflow to measure application resilience:
 
 1. **Enable** the resiliency score option on the workflow
-2. **Mount a PromQL file** — a special file containing PromQL queries uploaded via [File Management](../file-management/)
+2. **Mount a PromQL file** — a special file containing PromQL queries uploaded via [File Management](../file-management/) (these files carry the derived `resiliency` type in the File Type column)
 3. **Queries execute** during the workflow and their results contribute to the final score
 4. **View the score** in the [Jobs](../jobs/) page alongside the graph run results
 

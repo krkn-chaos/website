@@ -43,6 +43,12 @@ krknctl visualize --delete
 
 See the [krknctl visualize command reference](krknctl/usage.md#visualize-flags) for the full list of flags.
 
+### Deploy from the Krkn Operator Console
+
+If you manage chaos experiments with the [Krkn Operator](krkn-operator/usage/visualize.md), administrators can install krkn-visualize on any target cluster directly from the console — **Settings → krkn-visualize** — without running any commands. The operator wires up the Elasticsearch and Prometheus datasources automatically, tracks the installation status, and exposes the dashboards for all console users under the **Visualize** navigation item.
+
+See [Visualize](krkn-operator/usage/visualize.md) for the installation form, instance lifecycle, and browsing workflow.
+
 Additional dashboards can be imported after deployment:
 
 ```bash
@@ -54,7 +60,7 @@ cd visualize/krkn-visualize
 
 ## Dashboards by Category
 
-There are 23 dashboards organized into three categories. Use the **Chaos** dashboards to analyze a specific run by UUID (needs Elasticsearch connection); use the **General** and **K8s** dashboards to monitor overall cluster health before, during, and after a scenario (via prometheus connection).
+There are 26 dashboards organized into three categories. Use the **Chaos** dashboards to analyze a specific run by UUID (needs Elasticsearch connection); use the **General** and **K8s** dashboards to monitor overall cluster health before, during, and after a scenario (via prometheus connection).
 
 ---
 
@@ -94,6 +100,41 @@ These dashboards show cluster-wide health and performance metrics from Prometheu
 | OVN Monitoring | `General/ovn-dashboard.json` | OVN resource usage, latency, workqueue depth | Network chaos, pod network, zone outage, service hijacking |
 | OpenShift Service Health | `General/service-health.json` | Services up/down, pods ready/not-ready | Any scenario affecting workload availability |
 | KubeVirt Performance | `General/kubevirt-perf.json` | VMI phase status, CPU/memory/network metrics per VM | KubeVirt disruption scenarios |
+| GPU Monitoring | `General/gpu-monitoring.json` | GPU count/allocation/utilization/temperature, memory usage and trend, power draw, clocks, PCIe throughput, pod-level GPU allocation, ECC errors | GPU scenarios and Mokka GPU simulations (requires dcgm-exporter) |
+| Pod Performance | `General/pod-perf.json` | Active pods, container restarts, OOM kills, per-pod/per-container CPU and memory, network throughput and errors, PVC usage | Pod, hog, and network scenarios; any workload-level impact |
+| PVC Utilization | `General/pvc-utilization.json` | Per-PVC used/capacity/available bytes, overall utilization, VMI guest filesystem usage | `pvc-scenarios`, storage stress, capacity planning |
+
+---
+
+### GPU Monitoring
+
+Monitors NVIDIA GPUs using **dcgm-exporter** metrics (`DCGM_FI_*`), including GPUs allocated to pods during Mokka GPU simulations. Panels are organized into collapsible rows:
+
+- **GPU Overview** — stat tiles for total GPUs detected, GPUs allocated to pods, idle GPUs (<10% utilization), average utilization, and max temperature
+- **GPU Memory** — memory usage over time, memory utilization %, free memory, and memory change rate (MiB/s)
+- **GPU Utilization & Performance** — compute utilization, temperature, power draw, SM/memory clocks, PCIe throughput (RX/TX), and tensor pipe activity
+- **Pod GPU Allocation** — table of GPU count per pod plus per-pod GPU memory usage and utilization
+- **GPU Health & Errors** — memory pressure (>85% frame buffer used) and remapped rows (correctable/uncorrectable ECC errors)
+
+> **Note:** This dashboard requires [dcgm-exporter](https://github.com/NVIDIA/dcgm-exporter) running on GPU nodes to emit the DCGM metrics.
+
+### Pod Performance
+
+Generic Kubernetes pod health from kubelet/cAdvisor metrics, independent of any run UUID:
+
+- **Pod Overview** — active pod count, pod/container information table, container restarts, OOM kill events
+- **CPU Metrics** — CPU usage by pod and by container
+- **Memory Metrics** — memory working set, RSS, and usage
+- **Network Metrics** — receive/transmit throughput and packets, receive/transmit errors
+- **Storage Metrics (PVC)** — PVC used, capacity, available bytes, and inodes used per pod
+
+### PVC Utilization
+
+Live storage usage from two sources:
+
+- **Cluster PVC Summary** — PVCs selected, total used, reported capacity (from kubelet volume stats), requested capacity, and overall utilization %
+- **PVC Utilization Over Time** — utilization, used space, available space, and requested storage per PVC
+- **VMI Guest Filesystem Usage** — filesystem utilization, used, and capacity per KubeVirt VMI from the guest agent metrics (requires the [kubevirt guest agent](https://kubevirt.io/user-guide/operations/guest_agent/) to be installed in the VM)
 
 ---
 

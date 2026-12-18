@@ -22,6 +22,8 @@ The operational features of Krkn Operator are available to all users, scoped by 
 | File Management | Group visibility |
 | Visualize — browse dashboards | All authenticated users |
 | Visualize — install/manage instances | Admin |
+| Scenario Workspaces — publish/manage | Admin |
+| Rollback — inspect and execute | <a href="/docs/krkn-operator/#permission-run"><span class="krkn-badge krkn-badge--run">Run</span></a> |
 | Select Cloud Credentials | Group visibility (credentials managed by Admin) |
 | <a href="/docs/krkn-operator/#permission-view"><span class="krkn-badge krkn-badge--view">View</span></a> | View jobs and Krkn AI run results |
 | <a href="/docs/krkn-operator/#permission-run"><span class="krkn-badge krkn-badge--run">Run</span></a> | Run scenarios, use Chaos Studio and Cluster Terminal, and discover/start Krkn AI runs |
@@ -43,6 +45,7 @@ Users only see data from their own group. A cluster-wide indicator shows the nam
 - [File Management](file-management/) — Upload and manage configuration files
 - [Job Categories & Resiliency Score Report](job-categories-resiliency-score-report/) — Group scenario runs and compare resiliency scores
 - [Visualize](visualize/) — Deploy krkn-visualize (Grafana) on target clusters and browse its dashboards in the console
+- [Scenario Workspaces & Rollback](workspaces-rollback/) — Bind runs to PVC-backed workspaces and revert failed scenarios
 - [Krkn AI](krkn-ai/) — Explore experiments with AI, inspect results and replay a finding
 
 Cloud credentials themselves are configured by administrators — see [Cloud Credentials Management](../administration/cloud-credentials-management/).

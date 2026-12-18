@@ -3,6 +3,7 @@ title: HTTP Load Scenarios
 description:
 date: 2017-01-04
 weight: 3
+scenario_categories: [application-service, network]
 aliases:
   - /docs/scenarios/http-load-scenario/
 ---

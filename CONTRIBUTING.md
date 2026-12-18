@@ -179,3 +179,36 @@ Standard library only, no dependencies. It enforces three rules:
 A page counts as a scenario page when its directory holds `_tab-*.md` files, so section
 landing pages are skipped. The same check runs in CI on any pull request touching
 `content/en/docs/scenarios/`.
+
+## Scenario Categories
+
+The [scenarios page](https://krkn-chaos.dev/docs/scenarios/) can be filtered by category, and a
+scenario can be in more than one. Each scenario lists its categories in the
+`scenario_categories` field of its `_index.md` front matter, starting with the category of the
+section its card sits in:
+
+```yaml
+---
+title: PVC Scenario
+weight: 3
+scenario_categories: [storage-data, pod-container]
+---
+```
+
+The ids are in `data/scenario_categories.yaml`. An id that isn't in that file fails the build,
+so typos get caught.
+
+Then add the `scenario-categories` shortcode to the scenario's card in
+`content/en/docs/scenarios/_index.md`, after the description:
+
+```html
+<div class="scenario-card">
+<h3><a href="pvc-scenario/">PVC Disk Fill</a></h3>
+<span class="scenario-badge">pvc_scenarios</span>
+<p class="scenario-description">Fills up PersistentVolumeClaims to test disk space exhaustion handling</p>
+{{< scenario-categories "pvc-scenario" >}}
+...
+</div>
+```
+
+The shortcode reads the categories from the scenario's front matter, so you only write them once.

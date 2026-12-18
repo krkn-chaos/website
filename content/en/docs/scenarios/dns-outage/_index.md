@@ -3,6 +3,7 @@ title: DNS Outage Scenarios
 description:
 date: 2017-01-04
 weight: 3
+scenario_categories: [network, pod-container]
 ---
 
 <!-- krkn-hub-scenario: none. This page runs the pod-network-filter image with

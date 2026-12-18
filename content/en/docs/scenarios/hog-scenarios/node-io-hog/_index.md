@@ -3,6 +3,7 @@ title: IO Hog Scenario
 description:
 date: 2017-01-04
 weight: 2
+scenario_categories: [node-cluster, storage-data]
 aliases:
   - /docs/scenarios/hog-scenarios/io-hog-scenario/
 ---

@@ -3,6 +3,7 @@ title: VMI Outage Scenario
 description: Simulating VM-level disruptions in KubeVirt/OpenShift CNV environments
 date: 2017-01-04
 weight: 3
+scenario_categories: [pod-container]
 aliases:
   - /docs/scenarios/kubevirt-vm-outage-scenario/
 ---

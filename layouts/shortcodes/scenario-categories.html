@@ -1,0 +1,27 @@
+{{- /*
+  Renders category badges for a scenario card on the scenarios landing page.
+  Categories come from the `scenario_categories` front matter of the scenario
+  page, so they are defined in one place only.
+
+  Usage (inside a .scenario-card): {{< scenario-categories "pvc-scenario" >}}
+  The argument is the scenario path relative to the current section.
+*/ -}}
+{{- $path := .Get 0 -}}
+{{- $target := .Page.GetPage $path -}}
+{{- if not $target -}}
+  {{- errorf "scenario-categories: scenario page %q not found. %s" $path .Position -}}
+{{- end -}}
+{{- $ids := $target.Params.scenario_categories | default slice -}}
+{{- if not $ids -}}
+  {{- errorf "scenario-categories: %q has no scenario_categories in its front matter. %s" $path .Position -}}
+{{- end -}}
+<div class="scenario-card__categories" data-categories="{{ delimit $ids " " }}">
+{{- range $ids -}}
+  {{- $id := . -}}
+  {{- $def := index (where site.Data.scenario_categories "id" $id) 0 -}}
+  {{- if not $def -}}
+    {{- errorf "scenario-categories: unknown category %q on %q. Use one from data/scenario_categories.yaml. %s" $id $path $.Position -}}
+  {{- end -}}
+<span class="scenario-card__category" data-category="{{ $id }}">{{ $def.label }}</span>
+{{- end -}}
+</div>

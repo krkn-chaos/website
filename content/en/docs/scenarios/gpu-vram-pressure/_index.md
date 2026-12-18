@@ -3,6 +3,7 @@ title: GPU VRAM Pressure
 description: Allocate and hold GPU memory to reduce the VRAM available to workloads.
 date: 2017-01-04
 weight: 3
+scenario_categories: [ai-accelerators, node-cluster]
 gpu_fault: vram-pressure
 ---
 

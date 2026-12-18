@@ -3,6 +3,7 @@ title: GPU SM Clock Limit
 description: Limit GPU compute performance by locking the SM clock at the highest supported frequency at or below the configured ceiling.
 date: 2017-01-04
 weight: 3
+scenario_categories: [ai-accelerators, node-cluster]
 gpu_fault: clock-limit
 ---
 

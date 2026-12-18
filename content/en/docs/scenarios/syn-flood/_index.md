@@ -3,6 +3,7 @@ title: Syn Flood Scenarios
 description:
 date: 2017-01-04
 weight: 3
+scenario_categories: [application-service, network]
 aliases:
   - /docs/scenarios/syn-flood-scenario/
 ---

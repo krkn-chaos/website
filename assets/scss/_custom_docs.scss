@@ -1921,6 +1921,33 @@ table tbody tr:hover {
   font-size: 0.9rem;
 }
 
+// Category badges on scenario cards (rendered by the scenario-categories shortcode)
+.scenario-card__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 1.5rem 0.625rem;
+}
+
+.scenario-card__category {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--krkn-elevated);
+  color: var(--krkn-text-muted);
+  border: 1px solid var(--krkn-border-subtle);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.scenario-card__category--selected {
+  background: var(--krkn-secondary-alpha);
+  border-color: var(--krkn-secondary);
+  color: var(--krkn-text);
+}
+
 .scenario-card--hidden,
 .scenario-category--hidden {
   display: none !important;

@@ -101,6 +101,8 @@ The selected configuration automatically applies the admin-defined connection de
 - Choose from the dropdown list of saved Elasticsearch endpoints
 - Opt not to use Elasticsearch (by leaving the parameter unset)
 
+When a run indexes to Elasticsearch, its data is available in the console's **telemetry and alerts views**: sort telemetry and alert tables by any column (sorting and pagination are handled by the operator against the saved endpoint, so large indices stay responsive) and filter alerts by severity.
+
 ---
 
 ## Best Practices

@@ -37,6 +37,7 @@ The lab builds a standalone scenario image from a custom Krkn base image. It
 does not require a krkn-hub checkout or a rebuild of krknctl or the operator.
 Target registration is supplied by the participant and is outside the lab.
 
+
 ## Understand the contracts
 
 Read [Scenario architecture](/docs/developers-guide/scenario-architecture/)
@@ -49,6 +50,7 @@ script, Python plugin, and target cluster.
   labels and the typed input descriptors used by krknctl and the console.
 - [Using and extending krkn-lib](/docs/developers-guide/krkn-lib/) explains how
   to reuse the authenticated clients supplied to a plugin.
+- [Adding a New Config Parameter](./adding-config-parameter.md): Checklist for updating krkn, krkn-hub, krknctl, and the website
 
 ## Validate and contribute
 

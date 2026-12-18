@@ -101,6 +101,15 @@ Additional behavior to be aware of:
 - Parameters declared as `file_base64` keep their direct upload control
 - File-parameter dropdowns require scenario images that declare `type: file` with a `mount_path` in their parameter schema
 
+#### Cluster-Populated Fields
+
+Parameters that identify cluster objects — node names (for example `NODE_NAME`, `NODE_NAMES`), pod names, namespaces, PVC names, and VM names — render as **searchable dropdowns with values discovered from the selected target cluster**:
+
+- Options are fetched read-only from the target cluster and cached briefly; use the field's refresh control to re-fetch
+- You are not limited to the suggestions — you can still enter a custom value
+- Fields masked by a loaded cloud credential show `***` instead of their real value
+- Discovery requires the Run permission on the target cluster; if a discovery command is unavailable on a cluster, the field falls back to manual entry
+
 ### 5. Preview
 
 Review a summary of all configured parameters before execution.

@@ -55,7 +55,7 @@ Each release includes documentation for:
 * Breaking changes and deprecations
 * Upgrade or migration guidance, when applicable
 
-Any compatibility changes, breaking changes, or upgrade considerations will be documented as part of the release notes to help users plan upgrades and understand changes between releases.
+Any compatibility changes, breaking changes, or upgrade considerations will be documented as part of the release notes to help users plan upgrades and understand changes between releases. For the upgrade procedure itself, see [Upgrading Krkn Operator](../installation/upgrade/).
 
 
 ## Getting Involved

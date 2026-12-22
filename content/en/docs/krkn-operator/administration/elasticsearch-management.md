@@ -101,6 +101,12 @@ The selected configuration automatically applies the admin-defined connection de
 - Choose from the dropdown list of saved Elasticsearch endpoints
 - Opt not to use Elasticsearch (by leaving the parameter unset)
 
+When a run indexes to Elasticsearch, its data is available in the console's **telemetry and alerts views**. The two views sort differently:
+
+**Telemetry** — sortable by **Scenario type**, **Start time**, **End time**, and **Status**. The operator applies the sort against the saved endpoint and paginates results server-side, so large indices stay responsive; sort and page state are retained while paging or filtering.
+
+**Alerts** — sortable by **UUID**, **Phase**, **Creation timestamp**, and **Severity** (the default sort); the **Alert fields** column is not sortable. Alerts are not paginated server-side — queries are capped by the **Max results** control (1–500; the endpoint's default limit applies when unset). Sorted queries re-fetch under that cap: filters are applied first, then the top results are returned. If the alert you expect is missing, increase **Max results** and run the query again.
+
 ---
 
 ## Best Practices

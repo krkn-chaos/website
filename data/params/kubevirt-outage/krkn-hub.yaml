@@ -32,6 +32,60 @@ params:
   type: number
   default: '1'
   required: false
+- name: WAIT_FOR_GUEST_PING
+  description: After VMI is Running, wait until guest answers ICMP ping (default) or TCP and record guest_reachable_time MTTR
+  description_source: krknctl
+  type: boolean
+  default: 'False'
+  required: false
+- name: GUEST_PING_TIMEOUT
+  description: Seconds to wait for first guest ping/TCP success after VMI Running
+  description_source: krknctl
+  type: number
+  default: '300'
+  required: false
+- name: GUEST_PING_INTERVAL
+  description: Seconds between guest ping/TCP probes
+  description_source: krknctl
+  type: number
+  default: '2'
+  required: false
+- name: GUEST_PING_METHOD
+  description: 'Reachability probe: icmp (default system ping; needs NET_RAW) or tcp'
+  description_source: krknctl
+  type: string
+  default: icmp
+  required: false
+- name: GUEST_PING_PORT
+  description: TCP port used when guest-ping-method=tcp (ignored for icmp)
+  description_source: krknctl
+  type: number
+  default: '22'
+  required: false
+- name: GUEST_PING_NAMESPACE
+  description: Namespace for the probe pod; empty defaults to the VMI namespace
+  description_source: krknctl
+  type: string
+  default: ''
+  required: false
+- name: GUEST_PING_POD
+  description: Leave empty for icmp (ephemeral helper with NET_RAW). For tcp, optionally reuse CI/templates/guest-ping-diagnosis-pod.yaml
+  description_source: krknctl
+  type: string
+  default: ''
+  required: false
+- name: GUEST_PING_IMAGE
+  description: Container image for the ephemeral guest probe helper (must include ping/nc). Override for disconnected or mirrored registries
+  description_source: krknctl
+  type: string
+  default: quay.io/krkn-chaos/krkn-hub-multiarch:workload-krkn-tools
+  required: false
+- name: GUEST_PING_SETTLE_SECONDS
+  description: Seconds to sleep after the helper probe pod is Ready, before deleting the VMI
+  description_source: krknctl
+  type: number
+  default: '5'
+  required: false
 - name: SCENARIO_TYPE
   description: Plugin key krkn dispatches the scenario on. Fixed by the container image, not a knob to change.
   description_source: built-in
@@ -40,5 +94,9 @@ params:
 - name: SCENARIO_FILE
   description: Path to the scenario file baked into the container image. Fixed by the image, not a knob to change.
   description_source: built-in
-  default: scenarios/kubevirt_scenario.yaml
+  default: kubevirt_scenario.yaml
+  required: false
+- name: SCENARIO_TEMPLATE_FILE
+  description: ''
+  default: kubevirt_scenario.yaml.template
   required: false

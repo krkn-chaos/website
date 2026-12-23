@@ -81,6 +81,11 @@ function rewriteUrl(url, tag, isMedia) {
 
   const [pathname, suffix] = splitUrlSuffix(url);
   const docsPrefix = '/docs/krkn-operator';
+  // Links that already point at a pinned versioned snapshot stay untouched
+  // so cross-version references are not re-pinned to the capturing tag.
+  if (pathname.startsWith(`${docsPrefix}/versions/`)) {
+    return url;
+  }
   if (pathname === docsPrefix || pathname.startsWith(`${docsPrefix}/`)) {
     let relative = pathname.slice(docsPrefix.length);
     if (!relative || relative === '/') relative = '/';
@@ -1035,8 +1040,3 @@ module.exports = {
   validateSnapshotRecord,
   writeSnapshotFiles,
 };
-  // Links that already point at a pinned versioned snapshot stay untouched
-  // so cross-version references are not re-pinned to the capturing tag.
-  if (pathname.startsWith(`${docsPrefix}/versions/`)) {
-    return url;
-  }

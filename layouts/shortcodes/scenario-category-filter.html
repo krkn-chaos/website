@@ -1,0 +1,31 @@
+{{- /*
+  Renders the "All" button plus one filter button per category in
+  data/scenario_categories.yaml. Used in the filter bar on the scenarios
+  landing page.
+
+  It also checks, once per build:
+  - every category id is a lowercase slug (the filter script compares ids
+    from the URL, so anything else can't match);
+  - every page with scenario_categories uses only known categories,
+    including pages that have no card on the landing page.
+*/ -}}
+{{- $ids := slice -}}
+{{- range site.Data.scenario_categories -}}
+  {{- $id := printf "%v" .id -}}
+  {{- if not (findRE `^[a-z][a-z0-9-]*$` $id) -}}
+    {{- errorf "scenario-category-filter: category id %q in data/scenario_categories.yaml must be lowercase letters, digits and hyphens. Put spaces and capitals in its label." $id -}}
+  {{- end -}}
+  {{- $ids = $ids | append $id -}}
+{{- end -}}
+{{- range where site.Pages "Params.scenario_categories" "!=" nil -}}
+  {{- $page := . -}}
+  {{- range .Params.scenario_categories -}}
+    {{- if not (in $ids .) -}}
+      {{- errorf "scenario-category-filter: unknown category %q in %s. Use one from data/scenario_categories.yaml or fix the typo." . $page.File.Path -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<button class="scenario-filter__btn scenario-filter__btn--active" data-filter="all" type="button" aria-pressed="true">All</button>
+{{- range site.Data.scenario_categories -}}
+<button class="scenario-filter__btn" data-filter="{{ .id }}" type="button" aria-pressed="false">{{ .label }}</button>
+{{- end -}}

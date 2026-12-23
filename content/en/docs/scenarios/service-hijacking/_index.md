@@ -3,6 +3,7 @@ title: Service Hijacking Scenario
 description:
 date: 2017-01-04
 weight: 3
+scenario_categories: [application-service, network]
 aliases:
   - /docs/scenarios/service-hijacking-scenario/
 ---

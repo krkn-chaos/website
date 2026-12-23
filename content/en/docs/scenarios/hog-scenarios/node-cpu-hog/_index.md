@@ -3,6 +3,7 @@ title: CPU Hog Scenario
 description:
 date: 2017-01-04
 weight: 2
+scenario_categories: [node-cluster]
 aliases:
   - /docs/scenarios/hog-scenarios/cpu-hog-scenario/
 ---

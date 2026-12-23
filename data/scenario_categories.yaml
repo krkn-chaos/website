@@ -1,0 +1,23 @@
+# Categories for the scenarios landing page (content/en/docs/scenarios/_index.md).
+#
+# - Each scenario lists its categories in the `scenario_categories` front matter
+#   field. A scenario can be in more than one; list the one whose section its
+#   card sits in first.
+# - The order here is the order of the filter buttons.
+# - Ids must be lowercase letters, digits and hyphens. They must match the
+#   data-category of the section on the landing page.
+# - Any page using a category that is not listed here fails the build.
+- id: pod-container
+  label: Pod & Container
+- id: node-cluster
+  label: Node & Cluster
+- id: network
+  label: Network
+- id: application-service
+  label: Application & Service
+- id: storage-data
+  label: Storage & Data
+- id: system-time
+  label: System & Time
+- id: ai-accelerators
+  label: AI & Accelerators

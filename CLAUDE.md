@@ -225,8 +225,11 @@ title: <Scenario Display Name>
 description:
 date: 2017-01-04
 weight: 3
+scenario_categories: [network, pod-container]
 ---
 ```
+
+**`scenario_categories`** lists the landing-page categories the scenario belongs to, so the category filter can show it under more than one. Put the category of the section its card sits in first. A scenario with a card on the landing page must have at least one, or the build fails. Use only ids from `data/scenario_categories.yaml`; an unknown id fails the build on any page, with or without a card. Do not use the site-wide `tags` taxonomy for this.
 
 **`_index.md` must declare its krkn-hub scenario.** Place the marker under the front matter,
 wrapping the page's descriptive content:
@@ -283,8 +286,11 @@ Add a `scenario-card` div inside the appropriate category `scenario-grid`:
 <h3><a href="<scenario-slug>/">Scenario Display Name</a></h3>
 <span class="scenario-badge">scenario_type_identifier</span>
 <p class="scenario-description">Brief one-line description of what this scenario does</p>
+{{< scenario-categories "<scenario-slug>" >}}
 </div>
 ```
+
+The `scenario-categories` shortcode renders the category badges from the scenario's `scenario_categories` front matter and is what the category filter reads, so every card needs it. Put it after the description and before the cloud badges.
 
 If the scenario supports specific cloud providers, add cloud badges:
 
@@ -347,10 +353,11 @@ Shareable tab URLs follow this format:
 ### Quick Checklist
 
 - [ ] Created `content/en/docs/scenarios/<slug>/_index.md` with front matter and tabpane
+- [ ] Added `scenario_categories` to the front matter, using ids from `data/scenario_categories.yaml`
 - [ ] Created `_tab-krkn.md`, `_tab-krkn-hub.md`, `_tab-krknctl.md` (no front matter)
 - [ ] Added `<krkn-hub-scenario id="<slug>">` to `_index.md`, or an opt-out comment saying why the page has none
 - [ ] Ran `python scripts/check-scenario-markers.py` and it passed
-- [ ] Added scenario card to `content/en/docs/scenarios/_index.md` in the right category
+- [ ] Added scenario card to `content/en/docs/scenarios/_index.md` in the right category, with the `scenario-categories` shortcode
 - [ ] Added scenario link to `layouts/index.html` in the right homepage category
 - [ ] Updated scenario counts in homepage and docs landing if threshold crossed
 - [ ] Verified the page renders correctly in both dark and light themes

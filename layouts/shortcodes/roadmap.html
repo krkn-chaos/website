@@ -24,10 +24,12 @@
         </span>
       </div>
       <h3 class="krkn-roadmap__title">{{ $release.title }}</h3>
+      {{- if $release.date }}
       <time class="krkn-roadmap__date" datetime="{{ $release.date }}">
         {{- $t := time $release.date -}}
         {{ $t.Format "January 2006" }}
       </time>
+      {{- end }}
       {{- if $release.tasks }}
       <ul class="krkn-roadmap__tasks">
         {{- range $release.tasks }}

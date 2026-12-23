@@ -19,3 +19,12 @@ releases:
     chart_reference: oci://quay.io/krkn-chaos/charts/krkn-operator
     captured_at: 2026-10-13T15:59:15.746Z
     snapshot_record: operator-docs/snapshots/v1.1.0.json
+  - tag: v1.2.0
+    github_release_id: 491689659
+    published_at: 2026-12-21T18:56:36Z
+    operator_commit: 6962c8d8ca3e7c651734280d0ab086b4329ffa6e
+    website_commit: 43a218fdc67f7b2abbaebb2a53cb0412f38875c9
+    helm_chart_version: 1.2.0
+    chart_reference: oci://quay.io/krkn-chaos/charts/krkn-operator
+    captured_at: 2026-12-23T20:38:27.696Z
+    snapshot_record: operator-docs/snapshots/v1.2.0.json

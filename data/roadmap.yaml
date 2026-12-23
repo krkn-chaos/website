@@ -36,7 +36,7 @@ releases:
     tasks:
       - "Krkn AI integration with run management, result visualization, and replay"
       - "Krkn Visualize integration for deploying and managing dashboards"
-      - "Chaos Studio improvements, including health-check and event-trigger nodes"
+      - "Chaos Studio improvements, including new event-trigger nodes"
       - "Cluster resource discovery and auto-populated scenario parameters"
       - "Resiliency baselines, scoring, and reporting"
       - "Encrypted backup and restore with S3 and HTTPS URL transfers"

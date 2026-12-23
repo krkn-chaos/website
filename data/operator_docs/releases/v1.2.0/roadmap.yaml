@@ -1,0 +1,55 @@
+releases:
+  - version: "v0.4.0-beta"
+    title: "Current release"
+    date: "2026-07-09"
+    status: released
+    tasks:
+      - "Chaos Studio"
+      - "Resiliency Score"
+
+  - version: "v1.0.0"
+    title: "OCM Cluster communication improvements"
+    date: "2026-08-17"
+    status: released
+    tasks:
+      - "Scenario Save/Replay"
+      - "[Cluster Proxy](https://open-cluster-management.io/docs/getting-started/integration/cluster-proxy/) Support"
+      - "Per node resiliency score"
+      - "Save/Edit/Delete Workflow Templates"
+
+  - version: "v1.1.0"
+    title: "Cluster Management, Reliability & Observability Updates"
+    date: "2026-10-20"
+    status: released
+    tasks:
+      - "Cluster liveness check"
+      - "Operator Hub distribution channel"
+      - "Chaos Studio scenario import"
+      - "Elasticsearch views (summary charts, metric views, and alerts)"
+      - "Signed krkn-hub images"
+      - "Operator Backup/Restore"
+      - "Cloud credentials support for cloud scenarios"
+  - version: "v1.2.0"
+    title: "AI, Workflow Automation & Resilience"
+    date: "2026-12-22"
+    status: in-progress
+    tasks:
+      - "Krkn AI integration with run management, result visualization, and replay"
+      - "Krkn Visualize integration for deploying and managing dashboards"
+      - "Chaos Studio improvements, including new event-trigger nodes"
+      - "Cluster resource discovery and auto-populated scenario parameters"
+      - "Resiliency baselines, scoring, and reporting"
+      - "Encrypted backup and restore with S3 and HTTPS URL transfers"
+      - "PVC-backed workspaces and scenario rollback"
+      - "Keycloak OIDC sign-in with external users and group-to-permission mapping"
+      - "Scenario catalog improvements and managed-file categories and types"
+      - "Server-side sorting for Elasticsearch telemetry and alerts"
+      - "Component version information in the Console"
+      - "Reliability and usability improvements across Operator and Console"
+
+  - version: "v1.3.0"
+    title: "Identity Provider Expansion (Draft)"
+    date: ""
+    status: planned
+    tasks:
+      - "Dex OIDC provider support (planned; implementation and validation to follow)"

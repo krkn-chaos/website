@@ -120,7 +120,7 @@ Stable releases are published to the public OperatorHub/OpenShift catalogs. Star
 
 ### 1.0.x → 1.1.x
 
-The 1.1.x chart's upgrade hooks preserve existing custom resources while the CRDs update and legacy run fields migrate — upgrading with `helm upgrade` does not require deleting CRDs or recreating runs. While the migration guard exists, scenario and graph run creation and mutation requests return HTTP 503; if a hook fails, the guard stays active and the same `helm upgrade` command can be retried safely (hooks resume from saved migration annotations). The full walkthrough is preserved in the [v1.1.0 documentation](../versions/v1.1.0/installation/#upgrade-from-10x-to-110).
+The 1.1.x chart's upgrade hooks preserve existing custom resources while the CRDs update and legacy run fields migrate — upgrading with `helm upgrade` does not require deleting CRDs or recreating runs. While the migration guard exists, scenario and graph run creation and mutation requests return HTTP 503; if a hook fails, the guard stays active and the same `helm upgrade` command can be retried safely (hooks resume from saved migration annotations). The full walkthrough is preserved in the [v1.1.0 documentation](/docs/krkn-operator/versions/v1.1.0/installation/#upgrade-from-10x-to-110).
 
 ### 1.1.x → 1.2.0
 
@@ -187,4 +187,4 @@ CRDs are intentionally left in place after `helm uninstall` to protect custom re
 
 ## Versioned Documentation
 
-The website keeps snapshotted documentation for released operator versions under **Versions** (for example [v1.1.0](../versions/v1.1.0/)). If you are running an older operator, switch to its version in the navigation to read matching documentation.
+The website keeps snapshotted documentation for released operator versions under **Versions** (for example [v1.1.0](/docs/krkn-operator/versions/v1.1.0/)). If you are running an older operator, switch to its version in the navigation to read matching documentation.

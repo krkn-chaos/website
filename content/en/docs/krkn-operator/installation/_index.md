@@ -131,7 +131,7 @@ helm install krkn-operator oci://quay.io/krkn-chaos/charts/krkn-operator \
 
 ## Krkn-AI
 
-Enable [Krkn-AI](../../krkn_ai/_index.md) on the management cluster where Krkn Operator runs.
+Enable [Krkn-AI](/docs/krkn_ai/) on the management cluster where Krkn Operator runs.
 
 ### Prerequisites
 

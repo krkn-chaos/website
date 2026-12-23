@@ -667,3 +667,13 @@ test('detects unregistered files inside a release-owned snapshot tree', () => {
   );
   assert.throws(() => validateSnapshotRecord(repoRoot, result.release), /unexpected snapshot output/i);
 });
+test('keeps links that already point at a pinned versioned snapshot', () => {
+  const input = [
+    '[v1.1.0](/docs/krkn-operator/versions/v1.1.0/installation/)',
+    '[Upgrade](/docs/krkn-operator/versions/v1.1.0/installation/#upgrade-from-10x-to-110)',
+  ].join('\n');
+  const result = rewriteOperatorMarkdown(input, 'v1.2.0').body;
+  assert.match(result, /\/docs\/krkn-operator\/versions\/v1\.1\.0\/installation\//);
+  assert.doesNotMatch(result, /versions\/v1\.2\.0\/versions\//);
+});
+

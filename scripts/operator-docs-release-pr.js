@@ -114,6 +114,20 @@ async function main() {
     throw new Error(`PR ${existingPull.number} is merged but its release registry entry is not on main yet`);
   }
 
+  // Duplicate guard: the Operator notifier may dispatch a tag whose version
+  // directory is already published (for example on a manual retry). Refuse to
+  // capture a version that already exists on main so reruns never duplicate
+  // content under versions/<tag>/.
+  if (/^v\d+\.\d+\.\d+$/.test(options.tag)) {
+    const versionDirectory = path.join(repoRoot, 'content/en/docs/krkn-operator/versions', options.tag);
+    if (fs.existsSync(versionDirectory)) {
+      console.log(
+        `Version ${options.tag} is already published under content/en/docs/krkn-operator/versions/${options.tag}; nothing to prepare.`
+      );
+      return;
+    }
+  }
+
   let hasRemoteBranch = false;
   let branchPrepared = false;
   let pendingRegistry = null;

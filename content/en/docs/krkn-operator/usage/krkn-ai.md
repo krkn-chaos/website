@@ -44,7 +44,7 @@ Select a run in **Krkn AI** to view progress, orchestrator logs and scenario
 executions. Open a scenario for **Overview**, **Logs**, **Fitness** and
 **Health checks**; active scenarios may show only **Logs**.
 
-![Krkn AI dashboard with run progress and the scenario list](/images/krkn-ai-operator-scenario-results.png)
+![Krkn AI dashboard with run progress and the scenario list](/images/krkn-operator/krkn-ai-operator-scenario-results.png)
 
 ### Fitness and health charts
 
@@ -54,11 +54,11 @@ Higher fitness means greater disruption, not greater resilience; see
 The baseline measures the system without chaos and is excluded from the search
 population. Normalized scores become final at generation end.
 
-![Best and average fitness over generations](/images/krkn-ai-operator-fitness-scores.png)
+![Best and average fitness over generations](/images/krkn-operator/krkn-ai-operator-fitness-scores.png)
 
 Use a scenario's **Health checks** tab to compare response times and HTTP outcomes.
 
-![Health-check response-time chart and HTTP outcome heatmap](/images/krkn-ai-operator-health-check-graphs.png)
+![Health-check response-time chart and HTTP outcome heatmap](/images/krkn-operator/krkn-ai-operator-health-check-graphs.png)
 
 ### Download and replay
 

@@ -71,12 +71,52 @@ class KrknChatbot {
     // messages survive page navigation within the same browser tab.
     // ---------------------------------------------------------------------------
 
-    // Sanitize a string for safe storage and rendering — strips HTML tags
-    // to prevent persisted XSS payloads from replaying across navigations.
+    // Normalize message text for sessionStorage persistence.
+    // HTML escaping and URL scheme validation happen at render time in
+    // formatMessage() so both live and session-restored messages are protected
+    // without corrupting valid text like `kubectl delete pod <pod-name>`.
     sanitizeText(text) {
-        const div = document.createElement('div');
-        div.textContent = typeof text === 'string' ? text : '';
-        return div.textContent;
+        return typeof text === 'string' ? text.replace(/\0/g, '') : '';
+    }
+
+    escapeHtml(text) {
+        return String(text ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    sanitizeUrl(url) {
+        if (typeof url !== 'string') return null;
+        // Restore '&' encoded by escapeHtml() for query strings while rejecting
+        // other HTML entities, quotes, angle brackets, and control characters.
+        const decoded = url.replace(/&amp;/g, '&').trim();
+        if (
+            !decoded ||
+            /[\x00-\x1f\x7f"'<>]/.test(decoded) ||
+            /&(?:quot|lt|gt|#\d+|#x[0-9a-f]+);/i.test(decoded)
+        ) {
+            return null;
+        }
+        if (
+            (decoded.startsWith('/') && !decoded.startsWith('//')) ||
+            decoded.startsWith('./') ||
+            decoded.startsWith('../') ||
+            decoded.startsWith('#')
+        ) {
+            return decoded;
+        }
+        try {
+            const parsed = new URL(decoded);
+            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                return parsed.href;
+            }
+        } catch (e) {
+            return null;
+        }
+        return null;
     }
 
     saveSession() {
@@ -542,9 +582,10 @@ class KrknChatbot {
     addMessage(text, sender, skipSave = false) {
         const messagesContainer = document.getElementById('krkn-chat-messages');
         const messageId = `msg-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+        const safeSender = sender === 'user' ? 'user' : 'bot';
         
         const messageHTML = `
-            <div class="krkn-message krkn-message-${sender}" id="${messageId}">
+            <div class="krkn-message krkn-message-${safeSender}" id="${messageId}">
                 <div class="krkn-message-content">
                     ${this.formatMessage(text)}
                 </div>
@@ -560,7 +601,7 @@ class KrknChatbot {
         this.messages.push({
             id: messageId,
             text: text,
-            sender: sender,
+            sender: safeSender,
             timestamp: new Date()
         });
 
@@ -571,11 +612,21 @@ class KrknChatbot {
     }
 
     formatMessage(text) {
-        let formatted = text
+        if (typeof text !== 'string') {
+            return '<p>No response available</p>';
+        }
+
+        let formatted = this.escapeHtml(text)
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
             .replace(/\*(.*?)\*/g, '<em>$1</em>')
             .replace(/`(.*?)`/g, '<code>$1</code>')
-            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, url) => {
+                const safeUrl = this.sanitizeUrl(url);
+                if (!safeUrl) {
+                    return `${label} (${url})`;
+                }
+                return `<a href="${this.escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+            });
         
         formatted = formatted.split('\n').map(line => line.trim()).filter(line => line).map(line => `<p>${line}</p>`).join('');
         

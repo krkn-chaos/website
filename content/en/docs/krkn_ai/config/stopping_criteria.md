@@ -12,10 +12,10 @@ You can configure the following options under the `genetic.stopping_criteria` se
 
 #### `fitness_threshold`
 
-- **Description:** Stops the algorithm when the best fitness score reaches or exceeds this specific value.
+- **Description:** Stops the algorithm when the best fitness score reaches or exceeds this specific value. The fitness score is on a 0-100 scale.
 - **Default:** Disabled (`null`)
 
-This is useful when you have a specific target fitness score (e.g., an SLO violation count) that, once reached, indicates the objective has been met.
+This is useful when you have a specific target fitness score (0-100) that, once reached, indicates the objective has been met.
 
 #### `generation_saturation`
 
@@ -43,7 +43,7 @@ If the improvement in fitness is less than this threshold, it is treated as stag
 ```yaml
 genetic:
   stopping_criteria:
-    fitness_threshold: 200        # stop when fitness >= 200
+    fitness_threshold: 80         # stop when fitness (0-100) >= 80
     generation_saturation: 5      # stop if no improvement for 5 generations
     exploration_saturation: 3     # stop if no new scenarios for 3 generations
     saturation_threshold: 0.0001  # minimum improvement to reset saturation counter

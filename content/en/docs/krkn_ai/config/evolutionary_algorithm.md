@@ -55,7 +55,7 @@ genetic:
   adaptive_mutation:
     enable: false
   # stopping_criteria:
-  #   fitness_threshold: 200
+  #   fitness_threshold: 80
 ```
 
 #### `genetic.generations`
